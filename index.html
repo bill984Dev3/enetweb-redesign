@@ -1228,7 +1228,14 @@ header.site.scrolled{background:rgba(7,22,54,.96)!important;box-shadow:0 10px 28
 .k2row:hover{background:#f0fdf4}
 .k2row b{color:#0b1f4a;font-size:17px}
 .k2row .ky{flex:0 0 32px;width:32px;height:32px;border-radius:10px;background:#16a34a!important;color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 6px 14px -6px rgba(22,163,74,.7)}
-@media(max-width:900px){.k2row{padding:14px 18px}.k2row b{font-size:15px}.k2head{padding:16px 18px}.k2head img{height:28px}}</style>
+@media(max-width:900px){.k2row{padding:14px 18px}.k2row b{font-size:15px}.k2head{padding:16px 18px}.k2head img{height:28px}}.rvid{position:relative;flex:1;min-height:420px;border-radius:24px;overflow:hidden;background:linear-gradient(150deg,#0b2a6b,#1d4ed8);box-shadow:0 30px 60px -28px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);cursor:pointer}
+.rvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rvph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center}
+.rvph b{font-size:19px}.rvph small{opacity:.7}
+.rvid.ready .rvph{display:none}
+.rvid .rvbtn{position:absolute}
+.rvid.playing .rvbtn{display:none!important}
+@media(max-width:900px){.rvid{min-height:0;aspect-ratio:4/5}}</style>
 </head>
 <body>
 
@@ -1332,7 +1339,7 @@ header.site.scrolled{background:rgba(7,22,54,.96)!important;box-shadow:0 10px 28
 </div></section>
 
 <section class="sec"><div class="wrap"><div class="ownr">
-<div class="ownr-photo ownr-cmp"><div class="cmp cmp2"><div class="k2head"><img src="assets/enet-logo-light.webp" alt="eNet Web Services"><span>What you get with us</span></div><div class="k2row"><span class="ky">&#10003;</span><b>Month to month, no contracts</b></div><div class="k2row"><span class="ky">&#10003;</span><b>All in house team</b></div><div class="k2row"><span class="ky">&#10003;</span><b>Real monthly reporting</b></div><div class="k2row"><span class="ky">&#10003;</span><b>Local and easy to reach</b></div><div class="k2row"><span class="ky">&#10003;</span><b>No sales reps</b></div></div></div><div class="ownr-body"><img class="ronshot" src="assets/img/ron-headshot.webp" alt="Ron Shur, Founder and CEO of eNet Web Services">
+<div class="ownr-photo ownr-cmp"><div class="rvid"><video muted loop playsinline autoplay preload="none" src="assets/video/ron-story.mp4"></video><div class="rvph"><span class="svplay">&#9654;</span><b>Video from Ron coming soon</b><small>Why we never use contracts</small></div><span class="vpulse rvbtn" aria-hidden="true"><span class="vpi">&#9654;</span>Click to play sound</span></div></div><div class="ownr-body"><img class="ronshot" src="assets/img/ron-headshot.webp" alt="Ron Shur, Founder and CEO of eNet Web Services">
 <p class="whof" style="color:#FFB27A">Why choose eNet?</p>
 <svg class="qmark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9.8 6.6 2.4 19.8 0l2 4.4C14.4 6.6 10.8 11 10.6 17.6H20V36H0zm28 0V22C28 9.8 34.6 2.4 47.8 0l2 4.4c-7.4 2.2-11 6.6-11.2 13.2H48V36H28z" fill="currentColor"/></svg>
 <p class="ownr-quote">We work with some great brands, and we keep them as long term clients.</p>
@@ -1641,5 +1648,5 @@ function go(n,user){i=(n+it.length)%it.length;var d=it[i].dataset;st.classList.r
 it.forEach((x,k)=>x.onclick=()=>go(k,1));
 st.addEventListener('click',()=>{if(st.classList.contains('playing'))return;clearTimeout(tm);st.classList.add('playing');W.classList.add('paused');L.innerHTML='<iframe src="https://player.vimeo.com/video/'+it[i].dataset.vimeo+'?autoplay=1&muted=0" allow="autoplay; fullscreen" allowfullscreen title="testimonial"></iframe>'});
 W.addEventListener('mouseenter',()=>W.classList.add('paused'));W.addEventListener('mouseleave',()=>{if(!st.classList.contains('playing')){W.classList.remove('paused');sched()}});
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go(i);else{clearTimeout(tm);if(!st.classList.contains('playing'))L.innerHTML=''}}),{threshold:.3}).observe(W);})();</script></body>
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go(i);else{clearTimeout(tm);if(!st.classList.contains('playing'))L.innerHTML=''}}),{threshold:.3}).observe(W);})();</script><script>(function(){var r=document.querySelector('.rvid');if(!r)return;var v=r.querySelector('video');v.addEventListener('loadeddata',()=>r.classList.add('ready'));r.addEventListener('click',()=>{if(!r.classList.contains('ready'))return;v.muted=false;v.currentTime=0;v.controls=true;v.play();r.classList.add('playing')});})();</script></body>
 </html>
