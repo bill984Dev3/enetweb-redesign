@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eNet Web Services site preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0B4DA2;--navy:#071C3F;--orange:#F26A10;--ink:#111;--text:#2E3746;--muted:#5A6475;--line:#E3E7ED;--soft:#F5F7FA;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:'Manrope',Arial,sans-serif;color:var(--text);font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}a:hover{color:var(--orange)}
+h1,h2,h3{color:var(--ink);margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+h3{font-weight:700;letter-spacing:-.01em;line-height:1.3}
+p{margin:0}ul{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sec{padding:96px 0}
+.soft{background:var(--soft)}
+.eyebrow{font-size:15px;color:var(--orange);font-weight:700}
+.lead{font-size:19px;max-width:640px}
+.stack{display:flex;flex-direction:column;gap:20px}
+.head{display:flex;flex-direction:column;gap:14px;max-width:700px;margin-bottom:44px}
+.head.row{flex-direction:row;justify-content:space-between;align-items:flex-end;max-width:none;flex-wrap:wrap}
+.h2{font-size:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:#1B7FE3;color:#fff;text-decoration:none;padding:0 28px;font-weight:700;font-size:15px;letter-spacing:.02em;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#1468BD;color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid #fff;color:#fff}
+.btn.line{background:transparent;border:1.5px solid var(--blue);color:var(--blue)}
+.link{font-weight:700;font-size:15px}
+.slot{background:#EEF1F5;border:1px dashed #8A96A8;color:#41506A;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;line-height:1.4}
+.grid{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.split{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
+.split>*{flex:1 1 440px}
+.check{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.check li{padding-left:28px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:9px;width:12px;height:7px;border-left:2.5px solid var(--orange);border-bottom:2.5px solid var(--orange);transform:rotate(-45deg)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.devnote{font-size:12px;color:#7A8597;font-family:ui-monospace,Menlo,monospace;letter-spacing:0}
+.devnote b{color:#41506A;font-weight:600}
+/* preview tabs */
+.tabs,.devnote{display:none!important}
+.tabs{position:sticky;top:0;z-index:50;background:#0A1A33;display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;padding:11px 16px;font:700 12px 'Manrope',sans-serif;color:#AFC2DE;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:#fff;border-bottom-color:var(--orange)}
+/* header */
+.topbar{background:var(--blue);color:#fff;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding:9px 24px;flex-wrap:wrap}
+.topbar a{color:#fff;text-decoration:none;font-weight:600}
+.topbar a:hover{color:#FFD2B0}
+header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:16px;padding-bottom:16px}
+.logo{width:170px;height:48px;cursor:pointer;padding:4px;font-size:12px;flex:none}
+.mnav{display:flex;gap:26px;font-size:15px;font-weight:700;align-items:center}
+.mnav a{text-decoration:none;color:var(--ink)}.mnav a:hover{color:var(--blue)}
+.mprompt,.mextra{display:none}
+.dd{position:relative}
+.has::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 3px 8px}
+.sub{display:none;position:absolute;top:100%;left:-16px;min-width:230px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--orange);box-shadow:0 14px 30px rgba(0,0,0,.08);padding:8px 0;margin-top:14px;z-index:60}
+.sub::before{content:"";position:absolute;top:-17px;left:0;right:0;height:14px}
+.sub a{display:block;padding:10px 18px;font-weight:500}
+.sub a:hover{background:#F3F6FB}
+.dd:hover .sub{display:block}
+.menu-btn{display:none;background:none;border:1.5px solid var(--blue);color:var(--blue);min-height:44px;padding:0 16px;font:700 14px 'Manrope',sans-serif;cursor:pointer}
+.hq{min-height:46px}
+/* hero */
+.vhero{position:relative;overflow:hidden;background:#0B2E66;color:#fff}
+.vhero .bg{position:absolute;inset:0;border:0;background:#1D3F7A}
+.vhero .ov{position:absolute;inset:0;background:rgba(8,40,95,.8)}
+.vhero .tag{position:absolute;right:14px;bottom:12px;font-size:11px;letter-spacing:.06em;color:#9DB8E6;border:1px dashed #5F82BF;padding:4px 8px}
+.vhero .wrap{position:relative;padding-top:128px;padding-bottom:128px;display:flex;flex-direction:column;gap:24px}
+.vhero h1{color:#fff;font-size:58px;max-width:860px}
+.vhero .lead{color:#E3EBF7}
+.vhero .eyebrow{color:#FF9A4D}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:#C9D6EA;font-weight:600}
+.trust b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:40px 0;border-bottom:1px solid var(--line)}
+.stats b{display:block;font-size:40px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.stats span{font-size:14px;color:var(--muted)}
+.chap{font-size:20px;font-weight:700;color:var(--blue);margin-bottom:2px}
+/* cards */
+.card{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit}
+.card h3{font-size:21px}
+.card p{font-size:16px}
+.ph{width:100%;aspect-ratio:4/3}
+.ph.wide{aspect-ratio:16/10}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:#DDE2E9;border:1px solid #DDE2E9}
+.tiles>div{background:#fff;padding:30px;display:flex;flex-direction:column;gap:10px}
+.tiles h3{font-size:20px}
+.tiles p{font-size:15.5px}
+.num{font-size:13px;font-weight:800;color:var(--orange);letter-spacing:.1em}
+.quote{border-top:2px solid var(--ink);padding-top:22px;display:flex;flex-direction:column;gap:14px;margin:0}
+.quote p{font-size:18px;line-height:1.55;color:var(--ink);font-weight:500}
+.quote cite{font-style:normal;font-size:14px;font-weight:700}
+.quote cite span{display:block;font-weight:500;color:var(--muted)}
+.owner{background:var(--navy);color:#C9D6EA}
+.owner .wrap{display:flex;gap:40px;align-items:flex-start;padding-top:88px;padding-bottom:88px;max-width:960px}
+.owner .slot{background:#132E5C;border-color:#3D5F99;color:#9DB8E6;width:120px;height:120px;flex:none}
+.owner .eyebrow{color:#FF9A4D}
+.owner .big{font-size:28px;line-height:1.35;color:#fff;font-weight:700;letter-spacing:-.01em}
+.owner .sig{color:#fff;font-weight:800;margin-top:6px}
+.owner .sig span{display:block;font-weight:500;color:#AFC2DE;font-size:14px}
+.band{background:var(--blue);color:#fff}
+.band .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;padding-top:84px;padding-bottom:84px}
+.band h2{color:#fff;font-size:38px}
+.band p{color:#D5E2F5}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span,.chips a{border:1px solid #CBD3DE;padding:8px 14px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:#fff}
+.chips a:hover{border-color:var(--blue);color:var(--blue)}
+details{border-bottom:1px solid #C9D0DA}
+details summary{font-weight:700;color:var(--ink);cursor:pointer;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--orange);font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 20px;font-size:16px}
+.crumb{font-size:14px;color:var(--muted);padding-top:28px}
+.thin{padding:10px 0 30px;border-bottom:1px solid var(--line)}
+.thin .wrap>div{max-width:840px;display:flex;flex-direction:column;gap:12px}
+.thin h1{font-size:38px}
+.thin .lead{font-size:17px}
+.thin .btn{min-height:44px;padding:0 22px;font-size:14px}
+.thin .btns{margin-top:4px}
+.thin+.sec{padding-top:56px}
+.steps{list-style:none;padding:0;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps li{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.steps b{color:var(--orange);font-size:13px;letter-spacing:.1em}
+.steps h3{font-size:19px}
+.steps p{font-size:15.5px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+.team .slot{aspect-ratio:1/1;width:100%}
+.team h3{font-size:19px;margin-top:12px}
+.team p{font-size:14.5px;color:var(--muted)}
+.timeline{list-style:none;padding:0;display:flex;flex-direction:column;border-left:2px solid var(--line);margin-left:6px}
+.timeline li{padding:0 0 28px 28px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--orange)}
+.timeline b{display:block;color:var(--ink);font-size:20px;font-weight:800}
+/* form */
+.form{background:var(--navy);color:#C9D6EA;padding:36px;position:relative;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 40px rgba(7,28,63,.18)}
+.form::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--orange)}
+.form h3{color:#fff;font-size:22px}
+.form p{font-size:15px;color:#AFC2DE}
+.form label{display:flex;flex-direction:column;gap:6px;color:#8FB3F0;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700}
+.form input,.form select,.form textarea{background:#0D2A57;border:1px solid #24508F;color:#fff;padding:12px;font:500 16px 'Manrope',sans-serif;outline:none;border-radius:0;-webkit-appearance:none;width:100%}
+.form textarea{min-height:110px;resize:vertical}
+.form input::placeholder,.form textarea::placeholder{color:#5F7FAF}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(242,106,16,.25)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .btn{width:100%;text-transform:uppercase;letter-spacing:.1em;font-size:14px;margin-top:6px}
+.form .btn::after{content:"\00a0\00a0\2192"}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{flex-direction:row;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:#fff;border:1px solid #24508F;background:#0D2A57;padding:9px 12px;cursor:pointer;gap:8px}
+.pills input{width:18px;height:18px;padding:0;-webkit-appearance:auto;appearance:auto;accent-color:var(--orange);box-shadow:none}
+.info{display:flex;flex-direction:column;gap:22px}
+.info div{border-top:1px solid var(--line);padding-top:16px}
+.info b{display:block;color:var(--ink);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.info a.big{font-size:26px;font-weight:800;color:var(--ink);text-decoration:none}
+/* blog */
+.post{max-width:720px;margin:0 auto;padding:0 24px}
+.post .body{display:flex;flex-direction:column;gap:22px;padding:56px 0}
+.post .body h2{font-size:28px;margin-top:12px}
+.meta{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.pull{margin:4px 0;padding:6px 0 6px 24px;border-left:3px solid var(--orange);font-size:21px;line-height:1.5;color:var(--ink);font-weight:600}
+.cta-box{border:1px solid #DDE2E9;background:var(--soft);padding:36px;display:flex;flex-direction:column;gap:14px;margin-top:16px}
+/* footer */
+footer.site{background:#0A1A33;color:#AFC2DE;font-size:15px}
+footer.site .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding-top:72px;padding-bottom:40px}
+footer.site h4{color:#fff;margin:0 0 6px;font-size:15px}
+footer.site a{color:#AFC2DE;text-decoration:none;display:block;padding:4px 0}
+footer.site a:hover{color:#fff}
+footer.site .legal{grid-column:1/-1;border-top:1px solid #1E3358;padding-top:24px;font-size:13px}
+.mbar,.swipe-hint{display:none}
+
+.ilist{list-style:none;padding:0;margin:0;border-top:1px solid var(--line);max-width:860px}
+.ilist details{border-bottom:1px solid var(--line)}
+.ilist summary{font-size:22px;font-weight:800;color:var(--ink);padding:22px 0;align-items:center}
+.ilist .n{color:var(--orange);margin-right:14px;min-width:28px;display:inline-block}
+.ilist summary{justify-content:flex-start}
+.ilist summary::after{margin-left:auto}
+.ilist details p{padding:0 0 22px 42px;font-size:16px}
+@media (max-width:820px){.ilist summary{font-size:18px;padding:18px 0}.ilist .n{margin-right:10px;min-width:24px}.ilist details p{padding-left:34px}}
+/* ===== mobile ===== */
+@media (max-width:820px){
+body{font-size:16px;padding-bottom:78px}
+.tabs button{padding:9px 12px;font-size:11px}
+.topbar{display:none}
+header.site{top:0}
+header.site .wrap{padding:10px 20px;gap:12px;flex-wrap:wrap}
+.logo{width:132px;height:40px;font-size:10px}
+.mnav,header.site .hq{display:none}
+.menu-btn{display:block}
+header.site.open .mnav{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;order:3;max-height:calc(100vh - 190px);overflow:auto}
+header.site.open .hq{display:flex;width:100%;order:4;margin:8px 0 6px}
+.mprompt{display:block!important;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:14px 0 4px}
+.mextra{display:flex!important;gap:24px;border-top:1px solid var(--line);padding:14px 0 4px}
+.mextra a{font-size:15px;color:var(--muted)!important;min-height:36px;display:flex;align-items:center}
+.mnav .dd{border-top:1px solid var(--line)}
+.mnav .dd>a{display:flex;justify-content:space-between;align-items:center;font-size:17px;min-height:54px}
+.mnav .sub{display:none!important;position:static;border:0;box-shadow:none;margin:0 0 10px;padding:0 0 0 14px;border-left:2px solid var(--orange);min-width:0}
+.mnav .dd.exp .sub{display:block!important}
+.mnav .sub a{padding:0;min-height:44px;display:flex;align-items:center;font-size:15px;color:#41506A}
+.mnav .dd.exp .has::after{transform:rotate(-135deg);margin-bottom:-3px}
+.wrap{padding:0 20px}
+.sec{padding:56px 0}
+.h2{font-size:28px}
+.head{margin-bottom:28px;gap:10px}
+.lead{font-size:17px}
+.vhero .wrap{padding-top:64px;padding-bottom:72px;gap:18px}
+.vhero h1{font-size:34px}
+.vhero .tag{left:12px;right:auto;top:10px;bottom:auto;font-size:9px}
+.btns .btn{flex:1 1 100%}
+.trust{font-size:13px;gap:6px 16px}
+.stats{grid-template-columns:1fr 1fr;gap:22px 16px;padding:28px 0}
+.stats b{font-size:30px}
+.chap{font-size:17px}
+.split{flex-direction:column;flex-wrap:nowrap;gap:18px!important;align-items:stretch!important}
+.split>*{flex-basis:auto!important}
+.split>.stack{display:contents}
+.split>.stack>*{order:3}
+.split>.stack>.chap,.split>.stack>.eyebrow,.split>.stack>h2{order:1}
+.split>.slot{order:2;width:100%}
+.split>*:not(.stack):not(.slot){order:4;margin-top:10px}
+.split>.stack>.btns{margin-top:6px}
+.card>*{order:3}.card>.eyebrow,.card>h3{order:1}.card>.slot{order:2}.card>.eyebrow{margin-bottom:-6px}
+.swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px!important;margin-right:-20px;padding:0 20px 6px 0;scrollbar-width:none}
+.swipe::-webkit-scrollbar{display:none}
+.swipe>*{flex:0 0 84%;scroll-snap-align:start}
+.swipe-hint{display:block;font-size:13px;color:var(--muted);margin:-14px 0 14px}
+.tiles{grid-template-columns:1fr}
+.tiles>div{padding:22px}
+.owner .wrap{flex-direction:column;gap:20px;padding-top:52px;padding-bottom:52px}
+.owner .slot{width:84px;height:84px}
+.owner .big{font-size:22px}
+.band .wrap{padding-top:52px;padding-bottom:52px}
+.band h2{font-size:28px}
+.band .btn{width:100%}
+.crumb{padding-top:14px;font-size:13px}
+.thin{padding:4px 0 18px}
+.thin h1{font-size:26px}
+.thin .wrap>div{gap:8px}
+.thin .lead{font-size:15px;line-height:1.5}
+.thin .btns .btn{flex:0 0 auto;min-height:42px}
+.thin+.sec{padding-top:24px}
+.steps{grid-template-columns:1fr;gap:20px}
+.team{grid-template-columns:1fr 1fr;gap:20px}
+.team h3{font-size:16px}
+.team p{font-size:13px}
+.form{padding:24px;gap:11px}
+.form h3{font-size:19px}
+.form .two{grid-template-columns:1fr}
+.form input,.form select,.form textarea{padding:10px 11px}
+.info a.big{font-size:22px}
+.post .body{padding:32px 0}
+.post .body h2{font-size:23px}
+.pull{font-size:18px}
+.cta-box{padding:24px}
+.cta-box .btn{width:100%}
+footer.site .wrap{grid-template-columns:1fr 1fr;gap:28px;padding-top:48px}
+.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.mbar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:800;font-size:15px;text-decoration:none}
+.mbar .call{border:1.5px solid var(--blue);color:var(--blue)}
+.mbar .mq{background:#1B7FE3;color:#fff}
+}
+
+/* ===== hybrid layer ===== */
+h1,h2,h3{font-weight:600}
+.h2{font-weight:600;letter-spacing:-.025em}
+.grad{background:linear-gradient(180deg,#fff 0%,#F0F5FE 50%,#fff 100%)}
+.soft{background:linear-gradient(180deg,#fff 0%,#F0F5FE 50%,#fff 100%)}
+.cardx{background:#fff;border:1px solid #D1D5DB;padding:24px;display:flex;flex-direction:column;gap:12px}
+.btn.arr::after{content:"\2192";margin-left:10px}
+.stars{color:#F5A623;font-style:normal;letter-spacing:2px;font-size:14px}
+.hx{background:#0E1E3E}
+.hx .ov{background:rgba(11,24,52,.82)}
+.hx .wrap{align-items:center;text-align:center;padding-top:110px;padding-bottom:80px;gap:22px}
+.h1s{font-size:15px!important;font-weight:600;color:#C9D6EA!important;letter-spacing:.01em;max-width:none!important}
+.big1{font-size:68px;line-height:1.05;color:#fff;font-weight:500;letter-spacing:-.035em}
+.hmetrics{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 56px;margin-top:22px}
+.hmetrics div{display:flex;flex-direction:column;gap:2px}
+.hmetrics b{color:#fff;font-size:17px}
+.hmetrics span{color:#AFC2DE;font-size:13px}
+.partners{display:flex;gap:16px;justify-content:center;margin-top:26px}
+.pl{width:150px;height:40px;background:transparent;border-color:#3D5F99;color:#9DB8E6;font-size:11px;padding:4px}
+.brands{background:linear-gradient(180deg,#E3EDFC,#fff)}
+.brands .wrap{padding-top:44px;padding-bottom:52px;text-align:center}
+.bt{font-size:20px;color:var(--ink);font-weight:600;margin-bottom:26px}
+.blogos{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.blogos .slot{height:52px;font-size:11px;background:transparent}
+.svcsplit{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:start}
+.svclist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.svclist a{display:flex;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+.svclist .si{width:96px;height:64px;flex:none;font-size:10px;padding:4px}
+.svclist b{display:block;color:var(--ink);font-size:18px;font-weight:600}
+.svclist small{font-size:14.5px;color:var(--muted)}
+.svclist i{margin-left:auto;font-style:normal;width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;background:#1B7FE3;color:#fff;border-radius:50%;font-size:15px}
+.svclist a:hover b{color:var(--blue)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.browser{font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px}
+.browser::before{content:"\25CF \25CF \25CF   ";color:#C5CCD6;letter-spacing:1px}
+.mut{color:var(--muted);font-size:13px}
+.card.cardx h3{font-size:18px}
+.rcard{position:relative;color:#fff}
+.rcard .ph{aspect-ratio:3/4;background:#24385E;border:0;color:#9DB8E6;align-items:flex-start;padding-top:30px}
+.rbody{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(7,20,45,.92) 40%);display:flex;flex-direction:column;gap:4px}
+.rnum{font-size:38px;font-weight:700;letter-spacing:-.03em;color:#fff}
+.rbody span{font-size:15px}
+.rbody small{font-size:12.5px;color:#AFC2DE}
+.vt{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.vmain{aspect-ratio:16/10;background:#1D2F52;border:0;color:#9DB8E6}
+.vlist{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.vlist a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);padding:10px 0;border-bottom:1px solid var(--line)}
+.vth{width:84px;aspect-ratio:16/10;font-size:14px;color:var(--blue);flex:none;padding:0}
+.vlist b{color:var(--ink);font-size:14px;display:block}
+.vlist small{font-size:12px;color:var(--muted)}
+.quote.cardx{border-top:1px solid #D1D5DB}
+.disc .q{font-size:18px;font-weight:600;color:var(--blue)}
+.disc p{font-size:15.5px}
+.dlogos{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:auto}
+.dlogos .slot{border:0;background:#fff;height:58px;font-size:12px;font-weight:600}
+.proc .circ{width:66px;height:66px;border-radius:50%;border:1.5px solid #1B7FE3;color:#1B7FE3;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;margin-bottom:10px}
+.proc h3{font-size:20px}.proc p{font-size:15.5px}
+.g2c{grid-template-columns:1fr 1fr}
+.opt{padding:34px;gap:16px}
+.opt h3{font-size:24px}
+.opt .btn{align-self:flex-start;margin-top:auto}
+.pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line);font-size:15px}
+.pricing b{font-size:36px;color:var(--ink);font-weight:700}
+.pricing span{color:var(--muted);margin-left:6px}
+.faqgrid{display:grid;grid-template-columns:1fr 1.6fr;gap:56px;align-items:start}
+.improve{display:flex;flex-direction:column;gap:12px}
+.improve h3{font-size:22px;margin-bottom:6px}
+.improve a:not(.btn){display:flex;justify-content:space-between;align-items:center;border:1px solid #D1D5DB;background:#fff;padding:16px 18px;text-decoration:none;color:var(--ink);font-weight:600;min-height:56px}
+.improve a:not(.btn):hover{border-color:#1B7FE3;color:var(--blue)}
+.improve i{font-style:normal;color:#1B7FE3}
+.improve .btn{margin-top:6px}
+/* service + inner hero: navy, centered, compact */
+.thin{background:#0E1E3E;border:0;text-align:center}
+.thin .wrap>div{margin:0 auto;align-items:center}
+.thin h1{color:#fff;font-weight:600}
+.thin .lead{color:#C9D6EA;margin:0 auto}
+.crumb{display:none}
+@media (max-width:820px){
+.big1{font-size:42px}
+.hx .wrap{padding-top:70px;padding-bottom:56px;gap:16px}
+.h1s{font-size:13px!important}
+.hmetrics{gap:16px 26px}
+.hmetrics b{font-size:15px}
+.partners .pl{width:130px;height:36px}
+.blogos{grid-template-columns:repeat(3,1fr);gap:12px}
+.svcsplit{grid-template-columns:1fr}
+.svcside{display:none}
+.svclist .si{width:72px;height:50px}
+.svclist b{font-size:16px}
+.svclist small{font-size:13.5px}
+.g4{grid-template-columns:1fr}
+.vt{grid-template-columns:1fr}
+.hx .tag{display:none}
+.hx .btn{font-size:14px;padding:0 18px;flex:0 1 auto!important}
+.g2c{grid-template-columns:1fr}
+.opt{padding:24px}
+.opt .btn{width:100%;align-self:stretch}
+.pricing{grid-template-columns:1fr 1fr;gap:18px}
+.faqgrid{grid-template-columns:1fr;gap:24px}
+.thin{padding:26px 0 30px}
+.thin .btns .btn{flex:0 0 auto}
+}
+
+.hsub{color:#C9D6EA;font-size:18px;max-width:620px}
+.hchart{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);width:100%;max-width:1000px;margin:10px 0 8px;text-align:left}
+.hchart>div{background:rgba(11,24,52,.6);padding:20px 22px;display:flex;flex-direction:column;gap:2px}
+.hchart a{color:#D5E2F5;text-decoration:none;font-size:15px;padding:4px 0}
+.hchart a:hover{color:#fff}
+.hchart .hg{color:#fff;font-weight:700;font-size:16px;padding-bottom:10px;margin-bottom:6px;border-bottom:2px solid var(--orange)}
+.hx .wrap{padding-top:84px!important;padding-bottom:64px!important;gap:18px!important}
+@media (max-width:820px){
+.hsub{font-size:15px}
+.hchart{grid-template-columns:1fr 1fr}
+.hchart>div{padding:14px 14px}
+.hchart a{font-size:13.5px;padding:3px 0}
+.hchart .hg{font-size:14px;padding-bottom:7px;margin-bottom:4px}
+.hx .wrap{padding-top:44px!important;padding-bottom:44px!important;gap:14px!important}
+.big1{font-size:38px}
+.partners{display:none}
+}
+
+.whof{font-size:28px;font-weight:700;color:var(--orange);letter-spacing:-.02em}
+.qlist summary{font-size:24px;font-weight:700;color:var(--ink);padding:24px 0}
+.qlist summary::after{color:var(--blue)}
+.qlist details p{padding:0 0 24px 0;font-size:17px;max-width:720px}
+@media (max-width:820px){.whof{font-size:22px}.qlist summary{font-size:19px;padding:18px 0;line-height:1.3}.qlist details p{font-size:15.5px}}
+
+/* menu style hero chart */
+.hchart{background:none;border:0;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22);gap:0;max-width:860px;padding:4px 0}
+.hchart>div{background:none;padding:18px 18px;gap:0;border-left:1px solid rgba(255,255,255,.12)}
+.hchart>div:first-child{border-left:0}
+.hchart .hg{border:0;font-size:18px;letter-spacing:-.01em;text-transform:none;color:#FF9A4D;padding:0 0 10px;margin:0;font-weight:700}
+.hchart a:not(.hg){display:flex;align-items:baseline;gap:8px;padding:7px 0;font-size:14.5px;color:#E3EBF7;font-weight:500}
+.hchart a em{flex:1;border-bottom:1px dotted rgba(255,255,255,.28);transform:translateY(-4px);min-width:12px}
+.hchart a i{font-style:normal;color:#6FA8F0;font-size:14px;transition:transform .15s}
+.hchart a:not(.hg):hover{color:#fff}.hchart a:not(.hg):hover i{transform:translateX(3px);color:#fff}
+.hchart a:not(.hg):hover em{border-color:rgba(255,255,255,.6)}
+/* menu style who list */
+.qlist{border-top:2px solid var(--ink)!important;max-width:980px}
+.qlist details{border-bottom:1px solid #D1D5DB}
+.qlist summary{display:flex;align-items:baseline;gap:14px;font-size:24px;font-weight:600;color:var(--ink);padding:22px 0}
+.qlist summary em{flex:1;border-bottom:2px dotted #B8C1CE;transform:translateY(-6px);min-width:20px}
+.qlist summary::after{content:"+";font-size:22px;color:var(--blue);margin:0}
+.qlist details[open] summary::after{content:"\2212"}
+.qlist details[open] summary{color:var(--blue)}
+.qlist summary:hover{color:var(--blue)}
+@media (max-width:820px){
+.hchart{padding:0}
+.hchart>div{padding:14px 12px;border-left:0}
+.hchart>div:nth-child(2n){border-left:1px solid rgba(255,255,255,.12)}
+.hchart>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
+.hchart .hg{font-size:15px;padding-bottom:6px}
+.hchart a:not(.hg){font-size:13.5px;padding:6px 0;gap:5px}
+.hchart a i{font-size:12px}
+.qlist summary{font-size:18px;padding:17px 0;gap:10px}
+}
+
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.wcard{background:#fff;border:1px solid #D1D5DB;padding:26px 24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--text);border-top:3px solid var(--orange);transition:border-color .15s,transform .15s}
+.wcard h3{font-size:19px;color:var(--ink)}
+.wcard p{font-size:15px;flex:1}
+.wcard span{font-size:14px;font-weight:700;color:var(--blue)}
+.wcard:hover{border-color:#1B7FE3;border-top-color:var(--orange);transform:translateY(-2px)}
+@media (max-width:1000px){.wgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.wgrid{grid-template-columns:1fr 1fr;gap:10px}.wcard{padding:16px 14px;gap:6px}.wcard h3{font-size:15px}.wcard p{font-size:13px}.wcard span{font-size:12.5px}}
+/* hero chart as cards */
+.hchart{border:0!important;gap:14px!important;max-width:1040px!important;padding:0!important;background:none!important}
+.hchart>div{background:#fff!important;border:1px solid #D1D5DB!important;border-top:3px solid var(--orange)!important;padding:20px 20px 14px!important}
+.hchart .hg{color:var(--ink)!important}
+.hchart a:not(.hg){color:var(--text)!important}
+.hchart a em{border-bottom-color:#C5CCD6!important}
+.hchart a i{color:#1B7FE3!important}
+.hchart a:not(.hg):hover{color:var(--blue)!important}
+.hchart a:not(.hg):hover i{color:var(--blue)!important}
+@media (max-width:820px){.hchart{gap:8px!important}.hchart>div{padding:12px 12px 8px!important;border-left:1px solid #D1D5DB!important;border-top:3px solid var(--orange)!important}}
+
+.ico{width:28px;height:28px;color:#111;flex:none}
+.hchart .hg{display:flex!important;align-items:center;gap:10px}
+.hchart .hg .ico{width:24px;height:24px}
+.wcard .ico{width:34px;height:34px;margin-bottom:6px}
+@media (max-width:820px){.hchart .hg .ico{width:19px;height:19px}.hchart .hg{gap:7px;font-size:14px!important;line-height:1.2;white-space:nowrap}.wcard .ico{width:26px;height:26px;margin-bottom:2px}}
+@media (max-width:820px){.hchart .hg{white-space:normal!important}.hchart a:not(.hg) span{line-height:1.3}}/* ===== DESIGN RULES (final layer) =====
+   Spacing scale: 4 8 12 16 24 32 48 64 96 128
+   Section: 128 desktop / 96 tablet / 72 phone
+   Heading block to content: 56 / 44 / 32
+   Card padding: 32 / 28 / 20 · Grid gaps: 24 / 20 / 12
+   Text measure: 62ch body, 18ch display */
+:root{--sec:128px;--head:56px;--cardp:32px;--gap:24px;--side:32px}
+@media (max-width:1100px){:root{--sec:96px;--head:44px;--cardp:28px;--gap:20px;--side:28px}}
+@media (max-width:820px){:root{--sec:72px;--head:32px;--cardp:20px;--gap:12px;--side:20px}}
+.wrap{padding-left:var(--side)!important;padding-right:var(--side)!important}
+.sec{padding-top:var(--sec)!important;padding-bottom:var(--sec)!important}
+.sec+.sec.grad,.sec.grad+.sec{} 
+.head{margin-bottom:var(--head)!important;gap:16px!important}
+.head p{max-width:62ch;font-size:18px;color:var(--muted)}
+.head .whof,.head .eyebrow{margin-bottom:-4px;max-width:none}
+.head p.whof,.stack p.whof{font-size:26px!important;color:var(--orange)!important;font-weight:700}
+.head p.eyebrow{font-size:15px!important;color:var(--orange)!important}
+@media (max-width:820px){.head p.whof,.stack p.whof{font-size:20px!important}}
+.h2{font-size:46px;line-height:1.1;max-width:18ch}
+.head.row .h2{max-width:none}
+.stack{gap:24px}
+.stack>p{max-width:62ch}
+p+p{margin-top:0}
+.grid,.wgrid,.g4,.tiles{gap:var(--gap)!important}
+.cardx,.wcard,.tiles>div,.opt{padding:var(--cardp)!important}
+.wcard{gap:12px!important}
+.wcard .ico{margin-bottom:12px!important}
+.wcard h3{font-size:20px!important;line-height:1.25}
+.wcard p{line-height:1.6}
+.split{gap:96px!important}
+.quote.cardx{gap:18px!important}
+.quote p{font-size:18px;line-height:1.6}
+.rbody{padding:28px!important}
+.vt{gap:48px!important}
+.owner .wrap{padding-top:var(--sec)!important;padding-bottom:var(--sec)!important;gap:56px!important}
+.owner .stack{gap:20px!important}
+.band .wrap{padding-top:96px!important;padding-bottom:96px!important}
+.brands .wrap{padding-top:56px!important;padding-bottom:64px!important}
+.blogos{gap:24px!important}
+.hx .wrap{padding-top:112px!important;padding-bottom:96px!important;gap:24px!important}
+.hchart{margin:24px 0 16px!important}
+.hmetrics{margin-top:32px!important;gap:20px 64px!important}
+.thin{padding-top:56px!important;padding-bottom:56px!important}
+.thin .wrap>div{gap:16px!important}
+footer.site .wrap{padding-top:96px!important;padding-bottom:48px!important;gap:48px!important}
+details summary{padding:24px 0!important}
+@media (max-width:1100px){.h2{font-size:38px}.split{gap:56px!important}.wgrid{grid-template-columns:repeat(2,1fr)!important}}
+@media (max-width:820px){
+.h2{font-size:30px;max-width:none}
+.head p{font-size:16px}
+.stack{gap:18px}
+.split{gap:24px!important}
+.split>.stack>*{margin:0}
+.wcard .ico{margin-bottom:6px!important}
+.wcard h3{font-size:16px!important}
+.wcard{gap:8px!important}
+.owner .wrap{gap:24px!important}
+.band .wrap{padding-top:64px!important;padding-bottom:64px!important}
+.brands .wrap{padding-top:40px!important;padding-bottom:44px!important}
+.blogos{gap:12px!important}
+.hx .wrap{padding-top:56px!important;padding-bottom:56px!important;gap:16px!important}
+.hchart{margin:12px 0 8px!important}
+.hmetrics{margin-top:16px!important;gap:16px 28px!important}
+.thin{padding-top:32px!important;padding-bottom:32px!important}
+.thin+.sec{padding-top:48px!important}
+footer.site .wrap{padding-top:64px!important;gap:32px!important}
+details summary{padding:18px 0!important}
+.vt{gap:24px!important}
+.rbody{padding:20px!important}
+}
+
+.fgrid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important}
+.stepn{font-size:13px;font-weight:700;color:var(--orange)}
+.bign{font-size:34px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1}
+:root{--sec:88px;--head:40px;--cardp:26px;--gap:20px}
+@media (max-width:1100px){:root{--sec:72px;--head:32px;--cardp:24px;--gap:16px}}
+@media (max-width:820px){:root{--sec:52px;--head:24px;--cardp:18px;--gap:10px}.fgrid{grid-template-columns:1fr 1fr!important}.bign{font-size:26px}}
+.split{gap:64px!important}.owner .wrap{gap:40px!important}
+.band .wrap{padding-top:72px!important;padding-bottom:72px!important}
+.hx .wrap{padding-top:88px!important;padding-bottom:72px!important;gap:20px!important}
+.thin{padding-top:44px!important;padding-bottom:44px!important}
+footer.site .wrap{padding-top:72px!important;padding-bottom:36px!important;gap:40px!important}
+details summary{padding:20px 0!important}
+@media (max-width:820px){.split{gap:20px!important}.band .wrap{padding-top:48px!important;padding-bottom:48px!important}.hx .wrap{padding-top:44px!important;padding-bottom:44px!important}.thin{padding-top:28px!important;padding-bottom:28px!important}.thin+.sec{padding-top:36px!important}footer.site .wrap{padding-top:48px!important;gap:24px!important}details summary{padding:16px 0!important}}
+
+/* ===== americaneagle approach ===== */
+.disp{font-family:'Oswald','Arial Narrow',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.005em;line-height:1.02;font-size:64px;color:#fff}
+.disp.sm{font-size:52px}
+.aehero{background:linear-gradient(120deg,#0A2A6B 0%,#0E3F9E 55%,#1658D6 100%);color:#fff;overflow:hidden}
+.aehero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:80px;padding-bottom:88px}
+.aeh-copy{display:flex;flex-direction:column;gap:20px}
+.aehero .h1s{color:#BFD4F7!important;text-align:left}
+.aelead{color:#D5E2F5;font-size:18px;line-height:1.6}
+.hmetrics.left{justify-content:flex-start;gap:16px 40px;margin-top:12px}
+.vframe{aspect-ratio:4/3;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);color:#BFD4F7;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.aeab{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.aephoto{aspect-ratio:4/5;position:sticky;top:110px}
+.aestats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:8px 0}
+.aestats b{display:block;font-family:'Oswald',sans-serif;font-size:44px;font-weight:600;color:var(--ink);line-height:1}
+.aestats span{font-size:14px;color:var(--muted)}
+.aegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.aecard{background:#fff;border:1px solid #D1D5DB;padding:22px;display:flex;flex-direction:column;gap:8px}
+.aecard .ico{width:30px;height:30px;color:#0E3F9E;margin-bottom:4px}
+.aecard h3{font-size:18px}.aecard h3 a{color:var(--ink);text-decoration:none}.aecard h3 a:hover{color:var(--blue)}
+.aecard p{font-size:14.5px;color:var(--muted)}
+.aecard ul{list-style:none;padding:8px 0 0;margin:0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 14px}
+.aecard li a{font-size:13.5px;font-weight:600;color:var(--blue);text-decoration:none}
+.aecard li a:hover{color:var(--orange)}
+.aework{background:linear-gradient(180deg,#0E3F9E,#0A2A6B);color:#fff;text-align:center}
+.aework .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.workrow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;margin-top:36px;text-align:left}
+.wk{display:flex;flex-direction:column;gap:8px}
+.wk .slot{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#BFD4F7;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.wk b{font-size:17px;margin-top:8px}.wk span{font-size:13.5px;color:#BFD4F7}
+.resrow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.2);text-align:left}
+.resrow b{display:block;font-family:'Oswald',sans-serif;font-size:40px;font-weight:600;line-height:1.05}
+.resrow span{font-size:14px;color:#BFD4F7}
+.aequote{display:grid;grid-template-columns:1.4fr 1fr;background:linear-gradient(120deg,#0E3F9E,#1658D6);color:#fff;overflow:hidden}
+.aq-text{padding:48px;display:flex;flex-direction:column;gap:20px;justify-content:center}
+.aq{font-size:22px;line-height:1.55;font-weight:500}
+.aq-by{font-weight:700}.aq-by span{display:block;font-weight:500;color:#BFD4F7;font-size:14px}
+.link.light{color:#fff}
+.aq-img{border:0;background:#24385E;color:#BFD4F7;min-height:320px}
+.aecta{background:linear-gradient(120deg,#0A2A6B,#1658D6);color:#fff;text-align:center}
+.aecta .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;align-items:center;gap:18px;max-width:820px}
+.btn.orange{background:var(--orange)}.btn.orange:hover{background:#D95A05}
+/* light footer like AE */
+footer.site{background:#F3F5F8;color:var(--text)}
+footer.site h4{color:var(--ink)}
+footer.site a{color:#41506A}footer.site a:hover{color:var(--blue)}
+footer.site .legal{border-top-color:#DDE2E9;color:var(--muted)}
+.band{background:#fff;color:var(--ink);border-top:1px solid var(--line)}
+.band h2{color:var(--ink)}.band p{color:var(--muted)}
+@media (max-width:1000px){.aehero .wrap,.aeab,.aequote{grid-template-columns:1fr}.aephoto{position:static;aspect-ratio:16/10}}
+@media (max-width:820px){
+.disp{font-size:40px}.disp.sm{font-size:34px}
+.aehero .wrap{padding-top:44px;padding-bottom:52px;gap:28px}
+.aelead{font-size:16px}
+.hmetrics.left{gap:12px 24px}
+.aeab{gap:24px}
+.aestats b{font-size:32px}
+.aegrid{grid-template-columns:1fr}
+.aework .wrap,.aecta .wrap{padding-top:60px;padding-bottom:60px}
+.workrow,.resrow{grid-template-columns:1fr;gap:18px}
+.resrow b{font-size:32px}
+.aq-text{padding:28px}.aq{font-size:18px}.aq-img{min-height:200px}
+}
+
+.disp{font-size:76px}
+.band{background:linear-gradient(120deg,#0A2A6B,#1658D6)!important;color:#fff;border:0}
+.band .wrap{flex-direction:column;justify-content:center;text-align:center;padding-top:88px!important;padding-bottom:88px!important}
+.band .stack{align-items:center;max-width:720px!important}
+.band h2{color:#fff!important;font-family:'Oswald','Arial Narrow',sans-serif;text-transform:uppercase;font-size:52px;line-height:1.02}
+.band p{color:#D5E2F5!important}
+.band .btn{background:var(--orange)}.band .btn:hover{background:#D95A05}
+@media (max-width:820px){.disp{font-size:46px}.band h2{font-size:34px}.band .wrap{padding-top:56px!important;padding-bottom:56px!important}.aehero .btn{font-size:14px;padding:0 16px}}
+</style>
+</head>
+<body>
+
+<div class="tabs" id="tabs"></div>
+
+<template id="hdr">
+<div class="topbar"><div class="wrap"><span>200 N Church St, West Chester, PA 19380 · Since 1992 · <a href="tel:6107380800">610‑738‑0800</a></span><span><a href="#" data-go="about">About Us</a> &nbsp;·&nbsp; <a href="#" data-go="blog">Blog</a> &nbsp;·&nbsp; <a href="#" data-go="contact">Contact Us</a></span></div></div>
+<header class="site"><div class="wrap">
+<div class="slot logo" data-go="home">eNet logo (your file, as is)</div>
+<nav class="mnav">
+<p class="mprompt">What do you need help with?</p>
+<div class="dd"><a href="#" class="has">Website Services</a><div class="sub"><a href="#" data-go="svc:web">Website Design</a><a href="#" data-go="svc:logo">Logo Design</a><a href="#" data-go="svc:hosting">Website Hosting</a></div></div>
+<div class="dd"><a href="#" class="has">Social Media</a><div class="sub"><a href="#" data-go="svc:social">Organic Social Media</a><a href="#" data-go="svc:paidsocial">Paid Social Media</a></div></div>
+<div class="dd"><a href="#" class="has">Video &amp; Photography</a><div class="sub"><a href="#" data-go="svc:video">Videography</a><a href="#" data-go="svc:photo">Photography</a><a href="#" data-go="svc:drone">Drone Video</a><a href="#" data-go="svc:tours">Real Estate 3D Tours</a></div></div>
+<div class="dd"><a href="#" class="has">Lead Generation</a><div class="sub"><a href="#" data-go="svc:seo">Organic SEO</a><a href="#" data-go="svc:ads">Paid Google Ads</a><a href="#" data-go="svc:tv">Local TV Ads</a><a href="#" data-go="svc:billboards">Billboards</a></div></div>
+<div class="mextra"><a href="#" data-go="about">About Us</a><a href="#" data-go="blog">Blog</a><a href="#" data-go="contact">Contact Us</a></div>
+</nav>
+<a href="#" class="btn hq" data-go="contact">Get a Free Quote</a>
+<button class="menu-btn" aria-label="Open menu">Menu</button>
+</div></header>
+</template>
+
+<template id="ftr">
+<section class="band"><div class="wrap"><div class="stack" style="gap:10px;max-width:640px"><h2>When you call, we answer.</h2><p>Talk directly with the developers and specialists building your solution. Call 610‑738‑0800 or book a 5 minute call.</p></div><a href="#" class="btn" data-go="contact">Get a Free Quote</a></div></section>
+<footer class="site"><div class="wrap">
+<div><h4>eNet Web Services</h4><p>200 N Church St<br>West Chester, PA 19380<br>Parking in rear of building</p><p style="margin-top:10px">610‑738‑0800</p></div>
+<div><h4>Services</h4><a href="#" data-go="svc:web">Website Design</a><a href="#" data-go="svc:seo">Organic SEO</a><a href="#" data-go="svc:ads">Google Ads</a><a href="#" data-go="svc:social">Social Media</a><a href="#" data-go="svc:video">Videography</a><a href="#" data-go="svc:hosting">Website Hosting</a></div>
+<div><h4>Company</h4><a href="#" data-go="about">About Us</a><a href="#" data-go="about">Leadership</a><a href="#">Portfolio</a><a href="#">Testimonials</a><a href="#" data-go="blog">Blog</a><a href="#">Employment</a><a href="#">Payment Portal</a><a href="#" data-go="contact">Contact Us</a></div>
+<div><h4>Areas We Serve</h4><a href="#" data-go="city">West Chester, PA</a><a href="#" data-go="city">Chester County</a><a href="#" data-go="city">Delaware County</a><a href="#" data-go="city">Main Line</a><a href="#" data-go="city">Wilmington, DE</a><a href="#" data-go="city">All Locations</a></div>
+<p class="legal">© eNet Web Services · The Internet Made Easy® · Web Design, SEO and Digital Marketing in West Chester, PA since 1992</p>
+</div></footer>
+</template>
+
+<!-- ================= HOME ================= -->
+<div class="pane" id="pg-home">
+<div data-h></div>
+
+<section class="aehero">
+<div class="wrap">
+<div class="aeh-copy">
+<h1 class="h1s">Web Design, SEO &amp; Digital Marketing in West Chester, PA</h1>
+<p class="disp">Full Service<br>Marketing Agency</p>
+<p class="aelead">Websites and marketing that turn searches into calls and leads.<br>One in house team. 30+ years of experience.</p>
+<div class="btns"><a href="#" class="btn arr" data-go="contact">Book a Complimentary Consultation</a></div>
+<div class="hmetrics left">
+<div><b>350+ Google reviews</b><span><i class="stars">★★★★★</i> 5.0 rating</span></div>
+<div><b>1,000+ clients</b><span>Businesses served</span></div>
+<div><b>$2.5 million+</b><span>In managed ad spend</span></div>
+</div>
+</div>
+<div class="aeh-vis"><div class="slot vframe" data-picture-slot>Muted looping video: a client site being edited, then a Google Analytics chart rising (screens only, no faces)</div></div>
+</div>
+</section>
+
+<section class="sec aeabout"><div class="wrap aeab">
+<div class="slot aephoto" data-picture-slot>Photo: outside of the eNet building at 200 N Church St, West Chester</div>
+<div class="stack">
+<h2 class="h2">The local agency businesses partner with for real results.</h2>
+<p>Since 1992, eNet Web Services has designed websites and run marketing for businesses from downtown West Chester. Websites, SEO, Google Ads, social media and video all happen under one roof, with no sales reps in between.</p>
+<div class="aestats"><div><b>1992</b><span>Year founded</span></div><div><b>30+</b><span>Years of experience</span></div><div><b>1,000+</b><span>Clients served</span></div></div>
+<div class="aegrid"><div class="aecard"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3><a href="#" data-go="svc:web">Website Services</a></h3><p>Custom, mobile friendly websites, logos and secure hosting on our own servers.</p><ul><li><a href="#" data-go="svc:web">Website Design</a></li><li><a href="#" data-go="svc:logo">Logo Design</a></li><li><a href="#" data-go="svc:hosting">Website Hosting</a></li></ul></div><div class="aecard"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><h3><a href="#" data-go="svc:social">Social Media</a></h3><p>Organic content and paid Facebook and Instagram ads from our in house social team.</p><ul><li><a href="#" data-go="svc:social">Organic Social Media</a></li><li><a href="#" data-go="svc:paidsocial">Paid Social Media</a></li></ul></div><div class="aecard"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><h3><a href="#" data-go="svc:video">Video &amp; Photography</a></h3><p>Storytelling video, photography, DJI drone footage and real estate 3D tours.</p><ul><li><a href="#" data-go="svc:video">Videography</a></li><li><a href="#" data-go="svc:photo">Photography</a></li><li><a href="#" data-go="svc:drone">Drone Video</a></li><li><a href="#" data-go="svc:tours">Real Estate 3D Tours</a></li></ul></div><div class="aecard"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><h3><a href="#" data-go="svc:seo">Lead Generation</a></h3><p>Organic SEO, Google Ads, local TV streaming ads and billboards that bring in calls.</p><ul><li><a href="#" data-go="svc:seo">Organic SEO</a></li><li><a href="#" data-go="svc:ads">Paid Google Ads</a></li><li><a href="#" data-go="svc:tv">Local TV Ads</a></li><li><a href="#" data-go="svc:billboards">Billboards</a></li></ul></div></div>
+</div>
+</div></section>
+
+<section class="aework"><div class="wrap">
+<p class="whof" style="color:#FFB27A">What results can you expect?</p>
+<p class="disp sm">Real results for real businesses</p>
+<p class="aelead">See how we have helped local businesses get found and grow.</p>
+<div class="workrow">
+<div class="wk"><div class="slot ph wide" data-picture-slot="contain">Screenshot: Paoli Smiles</div><b>Paoli Smiles</b><span>Dental practice</span></div>
+<div class="wk"><div class="slot ph wide" data-picture-slot="contain">Screenshot: Trevdan Building Supply</div><b>Trevdan Building Supply</b><span>Building supplies</span></div>
+<div class="wk"><div class="slot ph wide" data-picture-slot="contain">Screenshot: Simon Hyde Law</div><b>Simon Hyde Law</b><span>Legal services</span></div>
+</div>
+<div class="resrow">
+<div><b>98 → 450+</b><span>Monthly views in two weeks · Andreas Duerr</span></div>
+<div><b>Page one</b><span>On Google within weeks · Peter George</span></div>
+<div><b>30%</b><span>More new business · MJF</span></div>
+</div>
+<div class="btns" style="justify-content:center;margin-top:40px"><a href="#" class="btn ghost">View our work</a></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div class="head"><p class="whof">Who do we work with?</p><h2 class="h2">Mostly contractors, but not only.</h2><p>Over the years we have worked with more than 1,000 companies. Sound like you?</p></div>
+<div class="wgrid"><a href="#" class="wcard" data-go="contact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><h3>Contractors &amp; home services</h3><p>Paving, remodeling, HVAC, roofing and landscaping. Our biggest group of clients.</p><span>Talk to us →</span></a><a href="#" class="wcard" data-go="contact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><h3>Law firms &amp; professional services</h3><p>DUI and personal injury attorneys, accountants and insurance agents.</p><span>Talk to us →</span></a><a href="#" class="wcard" data-go="contact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg><h3>Medical &amp; wellness</h3><p>Doctors, dentists, veterinarians and therapists who want more patients.</p><span>Talk to us →</span></a><a href="#" class="wcard" data-go="contact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V9l6 4V9l6 4V4h4v16"/></svg><h3>Manufacturers &amp; industrial</h3><p>Custom calculators, product catalogs and eCommerce for B2B buyers.</p><span>Talk to us →</span></a><a href="#" class="wcard" data-go="contact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><h3>Multiple locations &amp; franchises</h3><p>Location pages and local SEO so every location shows up in its market.</p><span>Talk to us →</span></a><a href="#" class="wcard" data-go="contact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg><h3>Small &amp; local businesses</h3><p>Restaurants, shops and service businesses around Chester County.</p><span>Talk to us →</span></a><a href="#" class="wcard" data-go="contact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><h3>eCommerce &amp; product brands</h3><p>Online stores for brands like RED Chocolate and Scrub Daddy.</p><span>Talk to us →</span></a><a href="#" class="wcard" data-go="contact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><h3>Nonprofits &amp; organizations</h3><p>Websites and outreach for community groups and advocacy organizations.</p><span>Talk to us →</span></a></div>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+<div class="head row"><div class="stack" style="gap:10px"><p class="whof">What do our clients say?</p><h2 class="h2">5.0 on Google from 350+ reviews.</h2></div><a href="#" class="link">See all reviews on Google →</a></div>
+<div class="aequote">
+<div class="aq-text"><p class="aq">"Bill and Ron have turned our business right around after being misled by another company we were with for years! We highly recommend them."</p><p class="aq-by">Black Rock &amp; Son Paving<span>Verified Google review</span></p><a href="#" class="link light">Watch client video stories →</a></div>
+<div class="slot aq-img" data-picture-slot>Video still: John Conley, Systech Design testimonial</div>
+</div>
+<p class="swipe-hint">Swipe to see more →</p>
+<div class="grid swipe" style="margin-top:24px"><blockquote class="quote cardx"><i class="stars">★★★★★</i><p>"eNet Web Services is the 3rd website and SEO company we have worked with and by far the best."</p><cite>Andreas Duerr<span>Google review</span></cite></blockquote>
+<blockquote class="quote cardx"><i class="stars">★★★★★</i><p>"When I google my firm, I find myself in the top spots, if not the top spot."</p><cite>Donald Feinberg<span>Law firm · Google review</span></cite></blockquote>
+<blockquote class="quote cardx"><i class="stars">★★★★★</i><p>"Bill and Ron have turned our business right around after being misled by another company we were with for years!"</p><cite>Black Rock &amp; Son Paving<span>Google review</span></cite></blockquote></div>
+</div></section>
+
+<section class="owner"><div class="wrap">
+<div class="slot" data-picture-slot>Ron head shot</div>
+<div class="stack" style="gap:16px">
+<p class="whof" style="color:#FF9A4D">Why choose eNet?</p>
+<p class="big">"A lot of our bigger clients have been with us for 5 to 10 years, some even longer."</p>
+<p>We tell you straight what we can and cannot do for your business, and we set expectations we know we can meet.</p>
+<p>A lot of agencies sign people to long contracts with big promises and no plan behind them. We have never done contracts. If we do a good job, you keep working with us. If we do not, you can leave. That has worked for us for over 30 years.</p>
+<p class="sig">Ron Shur<span>Founder and CEO, eNet Web Services</span></p><div class="btns"><a href="#" class="btn arr" data-go="about">Meet your in house team</a></div>
+</div>
+</div></section>
+
+
+<div data-f></div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="pane" id="pg-about">
+<div data-h></div>
+<div class="wrap crumb"><a href="#" data-go="home">Home</a> / About Us</div>
+<section class="thin"><div class="wrap"><div>
+<h1>About eNet Web Services</h1>
+<p class="lead">A second generation, family run web design and SEO company in downtown West Chester, PA. Our goal is to collaborate with you in growing your business.</p>
+<p class="devnote">URL kept: <b>/about-us/</b> · Leadership content merged from <b>/leadership/</b> (keep that URL live)</p>
+</div></div></section>
+
+<section class="sec"><div class="wrap split" style="align-items:flex-start">
+<div class="stack">
+<h2 class="h2">Our history</h2>
+<ul class="timeline">
+<li><b>1992</b>Ron Shur starts the National Financial News Service, reporting mortgage news in The Wall Street Journal, The Washington Post, the LA Times and 300 other papers.</li>
+<li><b>1996</b>As newspapers move online, Ron invents one of the first real time lead generation systems: "When Lenders Compete, You Save." It runs on 97 of the 100 largest newspapers.</li>
+<li><b>2006</b>Ron sells the news service to focus solely on eNet Web Services, with one mission: unrivaled, full service web design and SEO.</li>
+<li><b>2018 to 2025</b>Bill Shur and Joe Shur join, making eNet a second generation company and launching eNet Social Media.</li>
+</ul>
+</div>
+<div class="slot ph" data-picture-slot style="aspect-ratio:4/5">Photo: Ron, Bill and Joe together in the office</div>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+<div class="head"><h2 class="h2">By the numbers</h2></div>
+<div class="wgrid fgrid"><div class="wcard"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span class="bign">5,000+</span><h3>Projects completed</h3><p>Websites, SEO campaigns and marketing projects for clients across the country.</p></div><div class="wcard"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span class="bign">1,000+</span><h3>Clients served</h3><p>From local landscapers and physicians to national brands.</p></div><div class="wcard"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><path d="M8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></svg><span class="bign">5.0</span><h3>Google rating</h3><p>Hundreds of five star reviews from real clients.</p></div></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+<div class="stack">
+<h2 class="h2">Realistic expectations, built for the long run</h2>
+<p>Building a website is like getting in shape at the gym. It takes a few months to get there and a lifetime to stay there. A great looking website that cannot be found does nothing for your business, so we build it right and keep it maintained.</p>
+<p>We pride ourselves on helping clients reach the first page of Google, which is why we proudly own FirstPageGoogle.com. And we never overpromise to get there.</p>
+</div>
+<div class="slot ph" data-picture-slot>Photo: team working together around a screen</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div class="head"><h2 class="h2">How we work with you.</h2></div>
+<div class="grid">
+<div class="cardx proc"><span class="circ">01</span><div class="slot ph" data-picture-slot>Graphic: site map sketch</div><h3>Build it right from day one</h3><p>We build or improve your website so it is easy to use, easy to contact you and ready for SEO.</p></div>
+<div class="cardx proc"><span class="circ">02</span><div class="slot ph" data-picture-slot>Graphic: keyword research table</div><h3>Your custom growth plan</h3><p>We look at your competitors and what customers search for, then choose the SEO, ads and social work that makes sense for you.</p></div>
+<div class="cardx proc"><span class="circ">03</span><div class="slot ph" data-picture-slot>Graphic: monthly leads chart</div><h3>Track growth together</h3><p>Meet with us each month, in our office or online. We review calls, leads and results, then agree on what to do next.</p></div>
+</div>
+</div></section>
+<section class="sec soft"><div class="wrap">
+<div class="head"><h2 class="h2">Meet the eNet team</h2><p>No sales reps. When you call, you talk to us.</p></div>
+<div class="team">
+<div><div class="slot" data-picture-slot>Head shot</div><h3>Ron Shur</h3><p>Founder and CEO. Pioneer of real time lead generation, in the internet industry since 1990.</p></div>
+<div><div class="slot" data-picture-slot>Head shot</div><h3>Nick Potapov</h3><p>General Manager, Lead Developer, Designer and Security Analyst. 14+ years with eNet.</p></div>
+<div><div class="slot" data-picture-slot>Head shot</div><h3>Nick Rivello</h3><p>Lead Developer, Office Manager and SEO Campaign Manager. West Chester University grad.</p></div>
+<div><div class="slot" data-picture-slot>Head shot</div><h3>Bill Shur</h3><p>Lead Generation Specialist and Web Developer. Google SEO, Google Ads and AI search.</p></div>
+<div><div class="slot" data-picture-slot>Head shot</div><h3>Joe Shur</h3><p>Social Media Manager. Leads eNet Social Media: Meta ads, streaming TV ads and billboards.</p></div>
+</div>
+</div></section>
+<div data-f></div>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="pane" id="pg-contact">
+<div data-h></div>
+<div class="wrap crumb"><a href="#" data-go="home">Home</a> / Contact Us</div>
+<section class="thin"><div class="wrap"><div>
+<h1>Contact Us</h1>
+<p class="lead">Free consultation and free evaluation for new and existing clients. Fill out the form, call us, or stop by the office.</p>
+<p class="devnote">URL kept: <b>/contact-us/</b></p>
+</div></div></section>
+<section class="sec"><div class="wrap split" style="align-items:flex-start">
+<form class="form" style="flex:1 1 560px" onsubmit="this.innerHTML='<h3>Thanks! We will reach out within one business day.</h3>';return false">
+<h3>Tell us about your project</h3>
+<p>You will hear back from a developer or specialist, not a salesperson.</p>
+<div class="two"><label>Name<input type="text" placeholder="Jane Smith"></label><label>Company<input type="text" placeholder="Your business"></label></div>
+<div class="two"><label>Phone<input type="tel" placeholder="(610) 555 0123"></label><label>Email<input type="email" placeholder="you@business.com"></label></div>
+<label>Current website<input type="url" placeholder="yourbusiness.com"></label>
+<label>I'm interested in</label>
+<div class="pills">
+<label><input type="checkbox">Website design</label><label><input type="checkbox">SEO</label><label><input type="checkbox">Google Ads</label><label><input type="checkbox">Social media</label><label><input type="checkbox">Video &amp; photo</label><label><input type="checkbox">Hosting &amp; security</label>
+</div>
+<label>Message<textarea placeholder="What are your goals?"></textarea></label>
+<button class="btn" type="submit">Send My Request</button>
+</form>
+<div class="info" style="flex:1 1 320px">
+<div><b>Call us</b><a class="big" href="tel:6107380800">610‑738‑0800</a></div>
+<div><b>Visit</b><p>200 N Church St, corner of Church and Chestnut<br>West Chester, PA 19380<br>Parking in rear of our building</p></div>
+<div><b>Book a time</b><p>Schedule an office visit, a virtual meeting or a 5 minute phone call.</p><div class="btns" style="margin-top:12px"><a href="#" class="btn line">Book a 5 Minute Call</a></div></div>
+<div class="slot" data-picture-slot style="aspect-ratio:4/3">Map: Google Map embed of the West Chester office</div>
+</div>
+</div></section>
+<section class="sec grad"><div class="wrap">
+<div class="head"><p class="eyebrow">Start with what you need</p><h2 class="h2">Need a website, marketing help, or both?</h2><p>Tell us what you need. We will explain the work, the hours and the cost.</p></div>
+<div class="grid g2c">
+<div class="cardx opt"><p class="eyebrow">A project</p><h3>Just need a website or branding?</h3><p>Improve what you have or build something new. Easy to use websites with SEO foundations that make it easier for customers to contact you.</p><ul class="check"><li>Website design and redesign</li><li>Logos and branding</li></ul><a href="#" class="btn arr" data-go="svc:web">Explore design and branding</a></div>
+<div class="cardx opt"><p class="eyebrow">An ongoing partner</p><h3>Want more calls and inquiries?</h3><p>Help more people find you through SEO, Google Maps, AI search, social media and paid ads, brought together in one plan.</p><ul class="check"><li>Search, social and paid advertising</li><li>Month to month marketing</li></ul><a href="#" class="btn arr" data-go="contact">Talk about your marketing</a></div>
+</div>
+<div class="pricing"><div><b>$160</b><span>per hour</span></div><div>Itemized hours.<br>Clear scope and cost.</div><div>Month to month<br>ongoing marketing.</div><div>In house.<br>30+ years of experience.</div></div>
+</div></section>
+<section class="sec"><div class="wrap faqgrid">
+<div class="stack" style="gap:10px"><p class="eyebrow">Questions, answered</p><h2 class="h2">Frequently asked questions</h2></div>
+<div style="border-top:1px solid #C9D0DA">
+<details><summary>What does eNet Web Services do?</summary><p>We design and build websites for small and medium sized businesses, then help them get found on Google and AI search, run ads, manage social media and keep their sites secure.</p></details>
+<details><summary>Do you only work with local businesses?</summary><p>No. Many clients are in Chester County and the Philadelphia area, but we work with businesses across the country.</p></details>
+<details><summary>How much does a website cost?</summary><p>We charge $160 per hour, with a clear scope and itemized hours on every invoice. After a free consultation, we estimate the hours your project needs.</p></details>
+<details><summary>Do I have to sign a long term contract?</summary><p>No. Hire us for one project or ongoing marketing, which is month to month.</p></details>
+<details><summary>Can you help my business show up in AI search?</summary><p>Yes. Clear, well structured pages and an active Google Business Profile help your business appear in AI answers as well as Google.</p></details>
+<details><summary>Do you offer financing or discounts?</summary><p>Financing is available, and veterans save 10%. Talk to our team about the options for your project.</p></details>
+</div>
+</div></section>
+<div data-f></div>
+</div>
+
+<!-- ================= SERVICE (template) ================= -->
+<div class="pane" id="pg-svc"><div data-h></div><div id="svc-body"></div><div data-f></div></div>
+
+<!-- ================= BLOG ================= -->
+<div class="pane" id="pg-blog">
+<div data-h></div>
+<div class="post">
+<div class="crumb"><a href="#" data-go="home">Home</a> / <a href="#">Blog</a> / SEO</div>
+<div class="stack" style="padding:18px 0 30px;border-bottom:1px solid var(--line);gap:16px">
+<h1 style="font-size:clamp(30px,5vw,44px)">How to Have a Thriving Website in 2024</h1>
+<div class="meta"><div class="slot" data-picture-slot style="width:44px;height:44px;padding:2px;font-size:8px">Bill</div><span>By Bill Shur · Feb 26, 2024 · 3 min read</span></div>
+</div>
+<div class="body">
+<p style="font-size:19px;color:var(--ink);font-weight:500">Security and SEO are changing fast. Whether you run a coffee shop in Manayunk or a law firm in West Chester, these best practices keep your website in check.</p>
+<h2>Beware of phishing links and scams</h2>
+<p>Got an email saying you need to update your domain billing, or that your host needs your login? Stop right there. Phishing emails can look very legitimate. eNet handles billing in house with up to date security, and we recommend verifying with your provider before sharing any credentials.</p>
+<h2>Have secure and fast web hosting</h2>
+<p>Most hosts use shared servers, so your site lives with other websites. If one has outdated code, yours can be compromised too. eNet runs dedicated, secure hosting servers on current software and hardware.</p>
+<p class="pull">Shared hosting is like having roommates. One bad neighbor can put your whole site at risk.</p>
+<h2>Deploy an SEO plan that meets your requirements</h2>
+<p>Your SEO plan should keep up with Google's latest updates. Proper tags, location pages targeting the keywords your customers use, and an up to date Google Business Profile are crucial to being found.</p>
+<div class="cta-box"><h3 style="font-size:22px">Want help keeping your website secure and ranking?</h3><p style="font-size:16px">Talk directly with our developers. No sales reps, no commissions.</p><a href="#" class="btn" style="align-self:flex-start" data-go="contact">Get a Free Quote</a></div>
+</div>
+</div>
+<div data-f></div>
+</div>
+
+<!-- ================= CITY ================= -->
+<div class="pane" id="pg-city">
+<div data-h></div>
+<div class="wrap crumb"><a href="#" data-go="home">Home</a> / <a href="#">Areas We Serve</a> / Thorndale, PA</div>
+<section class="thin"><div class="wrap"><div>
+<h1>Thorndale, PA Web Design &amp; SEO Company</h1>
+<p class="lead">High end web design and SEO for Thorndale businesses, from our office just a few miles away in West Chester.</p>
+<p class="devnote">URL kept: <b>/thorndale-pa-web-design-seo-company/</b> · same layout for every town page</p>
+</div></div></section>
+<section class="sec"><div class="wrap split" style="align-items:flex-start">
+<div class="stack" style="flex:1 1 520px">
+<h2 class="h2">Web design and SEO in Thorndale, PA</h2>
+<p>Thorndale, in Chester County, is seeing older properties replaced with new businesses, and new businesses need new websites. You could pay Philly prices, or work with eNet for designs that match the best Philly has to offer at a fraction of the cost.</p>
+<p>We have over 250 clients in the area, from hosting to monthly SEO. Every site we build is responsive, with navigation, calls to action and SEO built in. We will come to your business or meet evenings and weekends.</p>
+<div class="chips"><a href="#" data-go="svc:web">Web Design</a><a href="#" data-go="svc:seo">SEO</a><a href="#" data-go="svc:tours">360 Virtual Tours</a><a href="#" data-go="svc:ads">Google Ads</a></div>
+</div>
+<form class="form" style="flex:1 1 340px" onsubmit="this.innerHTML='<h3>Thanks! We will reach out within one business day.</h3>';return false">
+<h3>Free website review for Thorndale businesses</h3>
+<p>We reply within one business day.</p>
+<label>Name<input type="text" placeholder="Jane Smith"></label>
+<label>Phone<input type="tel" placeholder="(610) 555 0123"></label>
+<label>Website<input type="url" placeholder="yourbusiness.com"></label>
+<button class="btn" type="submit">Request My Review</button>
+</form>
+</div></section>
+<div data-f></div>
+</div>
+
+<div class="mbar"><a class="call" href="tel:6107380800">Call 610‑738‑0800</a><a class="mq" href="#" data-go="contact">Free Quote</a></div>
+
+<script>
+var SEARCH='<section class="sec grad"><div class="wrap"><div class="head"><h2 class="h2">The way people search is changing. Is your business keeping up?</h2><p>Show up on Google, Maps, AI search and social media, wherever your next customer looks.</p></div><div class="grid"><div class="cardx disc"><h3>Show up in local searches</h3><p class="q">"Who is nearby?"</p><p>Google Search and Maps help customers compare local options.</p><div class="dlogos"><span class="slot">Google</span><span class="slot">Business Profile</span></div></div><div class="cardx disc"><h3>Get recommended in AI answers</h3><p class="q">"Who would you recommend?"</p><p>AI tools give people another way to discover your business.</p><div class="dlogos g2"><span class="slot">ChatGPT</span><span class="slot">Gemini</span><span class="slot">Claude</span><span class="slot">Perplexity</span></div></div><div class="cardx disc"><h3>Show up in your customers\' feeds</h3><p class="q">"I saw them on social."</p><p>Posts, videos and ads can introduce you before a customer searches.</p><div class="dlogos"><span class="slot">Facebook</span><span class="slot">Instagram</span></div></div></div></div></section>';
+var S={
+web:{g:'Website Services',t:'Website Design',url:'/design/web-design/',h1:'Website Design Services',lead:'World class design at local prices. Custom, mobile friendly websites for small and medium sized businesses, built with SEO in place from day one.',
+ h2:'A website company that builds for results',p:['Your website is one of the biggest impressions your business makes. It is where every part of your business comes together, and we design each site with pride knowing a good website helps our clients succeed.','Already have a website? Your company has likely grown since it was built. A website redesign is often more cost effective than starting over, and it can make your site faster and help your rankings.'],img:'Photo: designer reviewing a client site on desktop and phone',
+ ft:'What we consider on every build',f:[['Responsive design','Google indexes mobile first, so every site is fully responsive on phone, tablet and desktop.'],['Titles and descriptions','Page titles and meta descriptions written with the keywords that feed your Google listings.'],['Search phrases','Content that answers the questions people actually type to find you.'],['Crawlability','Sitemaps and a clean site structure so search engines index every page.'],['Customization','Calculators, estimate formulas, unique eCommerce shipping and interactive features.'],['Load time','Every optimization we can make so your site loads quickly.']],
+ chips:['Contractors','Doctors','Dentists','Veterinarians','Manufacturing','eCommerce','Lawyers','Insurance','Industrial','Small Business'],chipT:'Popular website requests',
+ faq:[['Is my website mobile friendly?','If you are not sure, give us a call. We will review your site and show you how to improve your mobile presence.'],['Should I redesign or start over?','A redesign is often more cost effective. The bones of your current site can become the skeleton for a faster, better looking site.'],['How is pricing handled?','Simple, no hassle hourly pricing. Use our instant quote for basic web builds or book a call.']],rel:['logo','hosting','seo']},
+logo:{g:'Website Services',t:'Logo Design',url:'/design/logos-branding/',h1:'Logos &amp; Branding',lead:'Promote your brand everywhere. A logo that stands out, is memorable and tells customers exactly what you do.',
+ h2:'Your brand, your identity',p:['Your logo is one of the most pivotal ingredients in the success of your business. It needs to be much more than your business name. It should represent what you do and entice your target audience to choose you.','We provide logo and brand identity solutions built around your business needs and your budget, then apply them across your website, print and social media.'],img:'Photo: logo sketches and final logo shown on signage or a truck',
+ ft:'Branding and design services',f:[['Logo design','Custom logos designed from scratch or refreshed from what you have.'],['Brand identity','Colors, fonts and style rules so your brand looks the same everywhere.'],['Print media','Flyers, advertisements, pamphlets and business cards.'],['Website branding','Your new brand applied across your website and social profiles.']],
+ faq:[['Can you update my existing logo?','Yes. Many projects involve tweaking an existing logo and branding rather than starting over.'],['Do you design print materials too?','Yes. We design flyers, ads, pamphlets and business cards to match your brand.']],rel:['web','social','photo']},
+hosting:{g:'Website Services',t:'Website Hosting',url:'/hosting/',h1:'Secure Website Hosting &amp; Offline Backups',lead:'Keep your website safe and secure with us. Affordable hosting where we keep your site updated, monitored and backed up every day.',
+ h2:'Premium secure hosting with scheduled backups',p:['eNet runs its own dedicated, secure hosting servers. We keep your site up to date, resolve conflicts, monitor security and protect against common attacks so you can run your business with peace of mind.','Most hosts put your site on shared servers with other websites. If one has outdated code, yours can be compromised too. Our setup avoids that risk.'],img:'Photo: Nick at the server and security dashboard',
+ ft:'What is included',f:[['Daily backups','Every site on our servers is backed up daily.'],['Monthly offline backups','Copies stored on physical drives off the network, safe from ransomware.'],['Updates and monitoring','We keep your software current and watch for threats.'],['SSL certificates','Required for eCommerce and helpful for search rankings.'],['SiteLock security','Web firewall, malware scanning and automatic removal for sites that need extra protection.'],['Custom solutions','Email, domains and setups we have built for clients over the years.']],
+ faq:[['Why do offline backups matter?','After the WannaCry ransomware attack, hospitals worldwide moved to offline backups. We use the same approach, so your site can always be restored.'],['Can you host any website platform?','We work with many platforms and content management systems, including WordPress.']],rel:['web','seo','logo']},
+social:{g:'Social Media',t:'Organic Social Media',url:'/social-media-management-services/',h1:'Social Media Management Services',lead:'Consistent, on brand content that grows your audience and keeps your business top of mind on Instagram, Facebook and LinkedIn.',
+ h2:'Run by our dedicated social media team',p:['eNet Social is our in house social media division, separate from the web and SEO crew, so your social always has a specialist on it. We create posts, graphics and videos, then schedule and publish them at the best times.','Even organic social can now reach people who do not follow you yet. Strong content gets pushed to brand new audiences, a smart way to grow without ad spend.'],img:'Photo: Joe and the social team planning posts',
+ ft:'Main services',f:[['Content creation','Unique posts, graphics, photos and short videos made for your business.'],['Scheduling and publishing','Daily, weekly or monthly posting at optimal times.'],['Community management','Responding to comments and messages to build your brand.'],['Monthly approval','Review every scheduled post in our Social Media Planner before it goes live.']],
+ faq:[['Which platforms do you manage?','Instagram, Facebook and LinkedIn, plus TikTok and others on request.'],['Do I get to approve posts?','Yes. You approve or request edits on each month of posts in our Social Media Planner.']],rel:['paidsocial','video','photo']},
+paidsocial:{g:'Social Media',t:'Paid Social Media',url:'/paid-social-media-advertising/',isNew:1,h1:'Paid Social Media Advertising',lead:'Facebook and Instagram ad campaigns built to drive traffic, leads and sales, targeted to the exact customers you want.',
+ h2:'Put your offer in front of the right people',p:['When you have budget to allocate, paid social wins every single day. You reach exactly who you want, instantly. Run paid and organic together and the combination is gold.','Our team builds, launches and manages every Meta ad campaign, watching the numbers daily so your budget goes to results.'],img:'Photo: Meta Ads results on screen with Joe',
+ ft:'What we manage',f:[['Campaign setup','Facebook and Instagram campaigns built around your goals.'],['Audience targeting','Reach people by location, interests and behavior.'],['Retargeting','Stay in front of people who visited your site.'],['Creative and budget','Ad design, video and daily budget management.']],
+ faq:[['How much should I spend?','We help you set a budget based on your goals and your market, then report on what it delivers.'],['Do you make the ads too?','Yes. Our in house team handles graphics, photos and video for your ads.']],rel:['social','video','ads']},
+video:{g:'Video &amp; Photography',t:'Videography',url:'/professional-video-services/',h1:'Business Video Services',lead:'Stand out from the competition with professional business videos produced by eNet in West Chester, PA.',
+ h2:'A simplified approach to business storytelling',p:['Every company, big or small, should have a short video on its homepage that highlights what makes it unique. Keep that important visitor on your site and do not let them leave.','We produce short form storytelling content for your website, social media, local TV ads and more, with professional equipment and editing.'],img:'Photo: Joe filming an interview on a client job site',
+ ft:'Our video process',steps:[['Evaluate the fit','We will not take a project unless we know we can exceed your expectations.'],['Find the opportunity','We identify the challenges and opportunities video can solve.'],['Capture the details','No strict scripts. Real, genuine storytelling.'],['Shape the story','We cut your narrative to attract the right clients and staff.']],
+ chips:['Storytelling ads','Product promotion','Social media reels','Local TV commercials','Brand launches','Recruiting videos'],chipT:'Most requested business videos',
+ faq:[['Where can I use the videos?','Your homepage, landing pages, social media, Meta ads and local TV.'],['Who have you made videos for?','Pro Crane Rentals, Atlantex Manufacturing, Drafting By Design, All Sport Surfaces and more.']],rel:['drone','photo','tv']},
+photo:{g:'Video &amp; Photography',t:'Photography',url:'/professional-photography-services/',isNew:1,h1:'Professional Business Photography',lead:'Real photos of your team, your work and your location for your website, social media and Google Business Profile.',
+ h2:'Real photos build real trust',p:['Stock photos look like everyone else. Professional photos of your actual team, projects and space show customers you are a real, established local business.','Our photographers shoot on location across Chester County and deliver edited images ready for your website and social media.'],img:'Photo: photographer shooting a team portrait in a client office',
+ ft:'What we shoot',f:[['Team and head shots','Professional portraits for your website and LinkedIn.'],['Projects and products','Before and after work, finished jobs and product shots.'],['Location and interiors','Your storefront, office or facility.'],['Social media content','Ongoing photo content for your posts.']],
+ faq:[['Do you edit the photos?','Yes. Every image is edited and delivered ready to use.'],['Can photos go on my Google Business Profile?','Yes, and fresh photos help your profile stand out in the Map Pack.']],rel:['video','drone','social']},
+drone:{g:'Video &amp; Photography',t:'Drone Video',url:'/drone-videography-services/',isNew:1,h1:'Professional DJI Drone Videography',lead:'Elevate your brand with 4K aerial video that showcases your best work, your location and your surroundings.',
+ h2:'Cinematic footage from the air',p:['We exclusively use DJI drones, the industry leading choice for premium 4K aerial video. Our skilled pilots meet with you to plan your cinematic vision and are happy to tackle projects at any altitude.','We commonly capture local shops, restaurants, factories, job sites and properties. Drone footage is a unique way to show off your company and where you work.'],img:'Photo: DJI drone in flight over a client property',
+ ft:'Common uses for drone content',f:[['Homepage sliders','Aerial video that makes a strong first impression.'],['Landing pages','Show the scale of your work and location.'],['Social media','Eye catching clips for reels and ads.'],['Real estate and job sites','Properties, construction progress and finished projects.']],
+ faq:[['What equipment do you use?','DJI drones capturing 4K video.'],['Can drone footage be combined with ground video?','Yes. We often mix aerial and ground footage into one storytelling video.']],rel:['video','tours','photo']},
+tours:{g:'Video &amp; Photography',t:'Real Estate 3D Tours',url:'/grow/360-virtual-tour/',h1:'Real Estate 3D Tours &amp; 360 Virtual Tours',lead:'Let customers and buyers walk through your property or business online before they ever visit.',
+ h2:'Get noticed on Google Maps and Search',p:['A 360 virtual tour lets people explore your space for themselves and feel familiar before they arrive. It builds trust, professionalism and respect before your first conversation.','Tours appear in Google Maps, Google Search and on desktop, tablet and phone. They can also be embedded on your website or real estate listing and tracked in Google Analytics.'],img:'Photo: 3D tour of a home or the eNet office on a tablet',
+ ft:'Advantages of a virtual tour',f:[['Real estate listings','Immersive 3D walkthroughs that help homes sell.'],['Google Street View','Your business shown inside Google Maps results.'],['Website embeds','Add the tour right on your site.'],['Premium photography','High quality images across your Google presence.']],
+ faq:[['Where will people see my tour?','Google Maps, Google Search results and anywhere you embed it, including your website.'],['Do you do homes for sale?','Yes. 3D tours work for real estate listings, offices, stores, restaurants and venues.']],rel:['drone','photo','seo']},
+seo:{g:'Lead Generation',t:'Organic SEO',url:'/promote/seo/',h1:'Search Engine Optimization (SEO)',lead:'Get found via organic search. Rank on Google without paying per click, and keep showing up long after.',
+ h2:'Do what you say and say what you do',p:['eNet Web Services is the proud owner of FirstPageGoogle.com. SEO is the process of making your website meet the standards search engines use to rank sites, and with Google updating its algorithm daily, it takes ongoing work.','Content is the biggest factor in getting found. We work with you to develop well organized content, optimize your Google Business Profile and build location pages that target the keywords your customers search.'],img:'Photo: Bill walking a client through their Google rankings',
+ ft:'What our SEO includes',f:[['Content above all else','Well written, organized content that search engines want to show.'],['Google Business Profile','Map Pack optimization, posts and reviews for local visibility.'],['Site structure','Clean URLs, with every old URL saved and redirected.'],['Titles and phrases','Keywords and questions your customers actually search.'],['AI search visibility','Show up in ChatGPT, Gemini, Copilot, Perplexity and Google AI Overviews.'],['Crawlability and speed','Sitemaps, mobile first design and fast load times.']],
+ chips:['West Chester, PA','Chester County','Montgomery County','Delaware County','Main Line','Philadelphia','Media','Wilmington, DE','Kennett Square','Downingtown','Malvern','Exton','Ardmore','Newtown Square'],chipT:'Areas we serve for SEO',
+ faq:[['How long does SEO take?','We set realistic expectations up front. Many clients see movement within weeks, and SEO keeps building over time.'],['Do I need a contract?','No. eNet is month to month. If we do well, you do well.']],rel:['ads','web','tours']},
+ads:{g:'Lead Generation',t:'Paid Google Ads',url:'/promote/adwords-ppc/',h1:'Google Ads &amp; Local Service Ads Management',lead:'Target your future customers. We build and manage Google Search Ads and Local Service Ads so your budget goes to people likely to call, not wasted clicks.',
+ h2:'Two ways to show up first',p:['Google Search Ads appear when people search for what you offer, and you pay per click. Local Service Ads carry the Google Guaranteed badge, sit at the very top of local results, and you only pay per lead.','Many local businesses run both. As a Google Partner agency in Chester County, we manage either one or the two together and help you decide where your budget will do the most.'],img:'Photo: Nick P managing a Google Ads account',
+ ft:'Everything it takes to turn clicks into calls',f:[['Daily budget monitoring','Your monthly budget is paced daily so it lasts all month.'],['Precise targeting','Ads shown where your customers actually search from.'],['Google Guaranteed','We walk you through Local Service Ads verification.'],['Retargeting and display','Stay in front of people who already visited.']],
+ faq:[['What should my ad budget be getting me?','Book a free ads audit and we will show you what your budget should be delivering.'],['Are you a Google Partner?','Yes. eNet is a Google Partner agency.']],rel:['seo','paidsocial','tv']},
+tv:{g:'Lead Generation',t:'Local TV Ads',url:'/local-tv-streaming-ads/',isNew:1,h1:'Local TV &amp; Streaming TV Ads',lead:'Put your business on the big screen in your local market with streaming TV commercials produced and placed by eNet.',
+ h2:'TV advertising made affordable for local businesses',p:['Streaming TV ads let you reach households in the exact towns you serve, without the cost of traditional broadcast. Your commercial plays on popular streaming apps and channels.','Our team handles everything: we film and edit the commercial, set up targeting by area and track the results.'],img:'Photo: client commercial playing on a living room TV',
+ ft:'How it works',steps:[['Plan','Choose your service area, audience and budget.'],['Produce','We script, film and edit your commercial.'],['Place','Your ad runs on streaming TV in your market.'],['Report','See impressions and results every month.']],
+ faq:[['Do you make the commercial?','Yes. Our video team produces the commercial in house.'],['Can I target specific towns?','Yes. Streaming TV ads can be targeted by location.']],rel:['video','billboards','paidsocial']},
+billboards:{g:'Lead Generation',t:'Billboards',url:'/billboard-advertising/',isNew:1,h1:'Billboard Advertising',lead:'Get your brand seen by thousands of local drivers every day. We broker billboard space and design the ad.',
+ h2:'Be the name people already know',p:['Billboards build local recognition so customers already know your name when they search online. They pair perfectly with SEO, Google Ads and social media.','Joe and the eNet Social team broker billboard space for businesses and design ads that are simple, bold and easy to read at a glance.'],img:'Photo: client billboard on a local Chester County road',
+ ft:'What we handle',f:[['Location brokering','Find and secure billboard space in your market.'],['Ad design','Bold, readable designs that match your brand.'],['Digital billboards','Rotating digital boards for flexible campaigns.'],['Campaign tie in','Coordinate with your online marketing.']],
+ faq:[['Do you own the billboards?','No. We broker space with billboard companies and handle the design for you.'],['Can billboards help my online leads?','Yes. Local brand recognition makes people more likely to click your ads and listings.']],rel:['tv','paidsocial','seo']}
+};
+var IC={"pen": "<path d=\"M12 19l7-7 3 3-7 7-3-3z\"/><path d=\"M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z\"/><path d=\"M2 2l7.6 7.6\"/><circle cx=\"11\" cy=\"11\" r=\"2\"/>", "palette": "<circle cx=\"13.5\" cy=\"6.5\" r=\"1\"/><circle cx=\"17.5\" cy=\"10.5\" r=\"1\"/><circle cx=\"8.5\" cy=\"7.5\" r=\"1\"/><circle cx=\"6.5\" cy=\"12.5\" r=\"1\"/><path d=\"M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-1.1-1-1.5-1-2.6 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z\"/>", "printer": "<path d=\"M6 9V2h12v7\"/><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\"/>", "monitor": "<rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/>", "phone": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><path d=\"M12 18h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"M21 21l-4.3-4.3\"/>", "tag": "<path d=\"M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z\"/><circle cx=\"7\" cy=\"7\" r=\"1\"/>", "map": "<polygon points=\"1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6\"/><path d=\"M8 2v16M16 6v16\"/>", "zap": "<polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"/>", "sliders": "<path d=\"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6\"/>", "db": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M21 12c0 1.7-4 3-9 3s-9-1.3-9-3\"/><path d=\"M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5\"/>", "refresh": "<path d=\"M23 4v6h-6\"/><path d=\"M1 20v-6h6\"/><path d=\"M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "shield": "<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/>", "edit": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "users": "<path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8\"/>", "check": "<path d=\"M22 11.1V12a10 10 0 1 1-5.9-9.1\"/><path d=\"M22 4L12 14l-3-3\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "repeat": "<path d=\"M17 1l4 4-4 4\"/><path d=\"M3 11V9a4 4 0 0 1 4-4h14\"/><path d=\"M7 23l-4-4 4-4\"/><path d=\"M21 13v2a4 4 0 0 1-4 4H3\"/>", "dollar": "<path d=\"M12 1v22\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/>", "user": "<path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "box": "<path d=\"M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z\"/><path d=\"M3.3 7L12 12l8.7-5M12 22V12\"/>", "pin": "<path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "share": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><path d=\"M8.6 13.5l6.8 4M15.4 6.5l-6.8 4\"/>", "layout": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M9 21V9\"/>", "home": "<path d=\"M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M9 22V12h6v10\"/>", "code": "<path d=\"M16 18l6-6-6-6M8 6l-6 6 6 6\"/>", "camera": "<path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"M21 15l-5-5L5 21\"/>", "link": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>", "cpu": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\"/><path d=\"M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3\"/>", "chart": "<path d=\"M18 20V10M12 20V4M6 20v-6\"/>", "award": "<circle cx=\"12\" cy=\"8\" r=\"7\"/><path d=\"M8.2 13.9L7 23l5-3 5 3-1.2-9.1\"/>"};var KW=[["logo", "pen"], ["brand identity", "palette"], ["print", "printer"], ["website brand", "monitor"], ["responsive", "phone"], ["title", "tag"], ["phrase", "search"], ["crawl", "map"], ["load", "zap"], ["custom", "sliders"], ["offline", "db"], ["daily backup", "db"], ["update", "refresh"], ["ssl", "lock"], ["sitelock", "shield"], ["content", "edit"], ["schedul", "cal"], ["community", "users"], ["approval", "check"], ["campaign", "target"], ["audience", "target"], ["targeting", "target"], ["retarget", "repeat"], ["creative", "dollar"], ["budget", "dollar"], ["team", "user"], ["project", "box"], ["location", "pin"], ["social", "share"], ["homepage", "monitor"], ["landing", "layout"], ["real estate", "home"], ["street view", "map"], ["embed", "code"], ["photo", "camera"], ["google business", "pin"], ["site structure", "map"], ["ai search", "cpu"], ["guarantee", "shield"], ["ad design", "image"], ["digital", "monitor"], ["brokering", "pin"], ["tie in", "link"], ["job site", "home"]];function pick(t){t=t.toLowerCase();for(var i=0;i<KW.length;i++)if(t.indexOf(KW[i][0])>=0)return KW[i][1];return "check"}function ico(n){return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'}
+function esc(s){return s}
+function svcHTML(k){var s=S[k],h='';
+h+='<div class="wrap crumb"><a href="#" data-go="home">Home</a> / <a href="#">'+s.g+'</a> / '+s.t+'</div>';
+h+='<section class="thin"><div class="wrap"><div><h1>'+s.h1+'</h1><p class="lead">'+s.lead+'</p><div class="btns"><a href="#" class="btn" data-go="contact">Get a Free Quote</a></div><p class="devnote">'+(s.isNew?'NEW page · suggested URL: <b>'+s.url+'</b>':'URL kept: <b>'+s.url+'</b>')+'</p></div></div></section>';
+h+='<section class="sec"><div class="wrap split"><div class="stack"><h2 class="h2">'+s.h2+'</h2>'+s.p.map(x=>'<p>'+x+'</p>').join('')+'</div><div class="slot ph" data-picture-slot>'+s.img+'</div></div></section>';
+if(s.f)h+='<section class="sec soft"><div class="wrap"><div class="head"><h2 class="h2">'+s.ft+'</h2></div><div class="wgrid fgrid">'+s.f.map(x=>'<div class="wcard">'+ico(pick(x[0]))+'<h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>').join('')+'</div></div></section>';
+if(s.steps)h+='<section class="sec soft"><div class="wrap"><div class="head"><h2 class="h2">'+s.ft+'</h2></div><div class="wgrid fgrid">'+s.steps.map((x,i)=>'<div class="wcard"><span class="stepn">Step '+(i+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>').join('')+'</div></div></section>';
+if(k==='seo')h+=SEARCH;
+if(s.chips)h+='<section class="sec" style="padding-bottom:0"><div class="wrap stack" style="gap:16px"><h3 style="font-size:22px">'+s.chipT+'</h3><div class="chips">'+s.chips.map(c=>'<span>'+c+'</span>').join('')+'</div></div></section>';
+h+='<section class="sec"><div class="wrap split" style="align-items:flex-start"><div class="stack" style="flex:1 1 520px"><h2 class="h2">Common questions</h2><div style="border-top:1px solid #C9D0DA">'+s.faq.map(q=>'<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join('')+'</div></div><div class="stack" style="flex:1 1 300px;gap:14px"><h3 style="font-size:20px">Related services</h3><div class="chips">'+s.rel.map(r=>'<a href="#" data-go="svc:'+r+'">'+S[r].t+'</a>').join('')+'</div></div></div></section>';
+return h}
+var H=document.getElementById('hdr').innerHTML,F=document.getElementById('ftr').innerHTML;
+document.querySelectorAll('[data-h]').forEach(e=>e.outerHTML=H);
+document.querySelectorAll('[data-f]').forEach(e=>e.outerHTML=F);
+var tabs=[['home','Home'],['about','About'],['contact','Contact'],['svc:web','Web Design'],['svc:logo','Logo'],['svc:hosting','Hosting'],['svc:social','Organic Social'],['svc:paidsocial','Paid Social'],['svc:video','Video'],['svc:photo','Photo'],['svc:drone','Drone'],['svc:tours','3D Tours'],['svc:seo','SEO'],['svc:ads','Google Ads'],['svc:tv','TV Ads'],['svc:billboards','Billboards'],['blog','Blog'],['city','City page']];
+document.getElementById('tabs').innerHTML=tabs.map(t=>'<button data-go="'+t[0]+'">'+t[1]+'</button>').join('');
+var mob=()=>matchMedia('(max-width:820px)').matches;
+function show(id){var pg=id,k=null;if(id.indexOf('svc:')==0){pg='svc';k=id.slice(4);document.getElementById('svc-body').innerHTML=svcHTML(k)}
+document.querySelectorAll('.pane').forEach(p=>p.style.display=p.id=='pg-'+pg?'block':'none');
+document.querySelectorAll('.tabs button').forEach(b=>{var on=b.dataset.go==id;b.classList.toggle('on',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})});
+document.querySelectorAll('header.site').forEach(h=>{h.classList.remove('open');var m=h.querySelector('.menu-btn');if(m)m.textContent='Menu'});scrollTo(0,0)}
+document.addEventListener('click',e=>{
+var has=e.target.closest('.has');
+if(has){e.preventDefault();if(mob()){var d=has.parentNode,o=d.classList.contains('exp');d.parentNode.querySelectorAll('.dd').forEach(x=>x.classList.remove('exp'));if(!o)d.classList.add('exp')}else{var f=has.parentNode.querySelector('[data-go]');if(f)show(f.dataset.go)}return}
+var m=e.target.closest('.menu-btn');if(m){var h=m.closest('header');h.classList.toggle('open');m.textContent=h.classList.contains('open')?'Close':'Menu';return}
+var g=e.target.closest('[data-go]');if(g){e.preventDefault();show(g.dataset.go);return}
+var a=e.target.closest('a[href="#"]');if(a)e.preventDefault();
+});
+show('home');
+</script>
+</body>
+</html>
