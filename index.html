@@ -938,7 +938,7 @@ a:hover .eico,.wcard:hover .eico,.aecard:hover .eico,.fcard:hover .eico,.cardx:h
 .hchart .eico,.hg .eico{width:40px;height:40px;font-size:24px;border-radius:12px;margin:0}
 @media(max-width:560px){.eico{width:52px;height:52px;font-size:30px;border-radius:14px}}
 @media(prefers-reduced-motion:reduce){.js-anim .eico.pop{transform:none;opacity:1}}
-</style>
+.js-anim .whof{clip-path:none!important;visibility:visible!important;opacity:1!important}.whof.typed .tw{visibility:visible!important}</style>
 </head>
 <body>
 
@@ -1337,5 +1337,5 @@ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
 function title(s){var c=s.closest('.wcard,.aecard,.fcard,.cardx,.card,.stat,li,div');var h=c&&c.querySelector('h3,h4,b,.hg');return h?h.textContent.toLowerCase():''}
 function conv(){document.querySelectorAll('svg.ico').forEach(function(s){if(s.closest('header'))return;var k=REV[norm(s.innerHTML)],n=k&&M[k];var t=title(s);for(var i=0;i<W.length;i++)if(t.indexOf(W[i][0])>=0){n=W[i][1];break}if(!n&&window.pick)n=M[pick(t)];if(!n)n='check-circle';var el=document.createElement('i');el.className='ph-duotone ph-'+n+' eico';el.setAttribute('aria-hidden','true');if(io&&document.documentElement.classList.contains('js-anim')){el.classList.add('pop');io.observe(el)}s.replaceWith(el)})}
 conv();var os=window.show;if(os){window.show=function(){var r=os.apply(this,arguments);setTimeout(conv,20);return r}}})();</script>
-<script>(function(){if(!document.documentElement.classList.contains('js-anim')||!('IntersectionObserver' in window))return;document.querySelectorAll('.whof').forEach(function(q){var t=q.dataset.t||q.textContent;q.dataset.t=t;q.innerHTML='<span class="tw"></span>';var s=q.firstChild;s.textContent=t;s.style.visibility='hidden';var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();s.style.visibility='';s.textContent='';var i=0;(function step(){s.textContent=t.slice(0,++i);if(i<t.length)setTimeout(step,55)})()},{threshold:.5});o.observe(q.parentElement)})})();</script></body>
+<script>(function(){if(!document.documentElement.classList.contains('js-anim')||!('IntersectionObserver' in window))return;document.querySelectorAll('.whof').forEach(function(q){var t=q.dataset.t||q.textContent;q.dataset.t=t;q.innerHTML='<span class="tw"></span>';var s=q.firstChild;s.textContent=t;s.style.visibility='hidden';var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();q.classList.add('typed');s.style.visibility='';s.textContent='';var i=0;(function step(){s.textContent=t.slice(0,++i);if(i<t.length)setTimeout(step,55)})()},{threshold:0,rootMargin:'0px 0px -15% 0px'});o.observe(q)})})();</script></body>
 </html>
