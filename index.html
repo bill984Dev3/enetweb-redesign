@@ -689,6 +689,26 @@ header.site.open{border-radius:14px}
 .hmetrics.left span{font-size:15px;color:#BFD4F7}
 .hmetrics.left .stars{font-size:17px}
 @media (max-width:820px){.hmetrics.left{gap:16px 28px!important}.hmetrics.left b{font-size:24px}.hmetrics.left span{font-size:13.5px}.hmetrics.left .stars{font-size:14px}}
+
+/* dark glass header to carry the light logo */
+.logo-img{display:block;flex:none;line-height:0}
+.logo-img img{height:56px;width:auto;display:block}
+header.site{background:rgba(9,27,64,.88)!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 14px 34px rgba(5,15,40,.28)!important}
+header.site .mnav a,header.site .mnav .dd>a{color:#fff}
+header.site .mnav a:hover{color:#FFB27A}
+header.site .sub{background:#fff}
+header.site .sub a{color:var(--ink)!important}
+header.site .menu-btn{border-color:rgba(255,255,255,.7);color:#fff}
+.topbar{display:none}
+@media (max-width:820px){
+.logo-img img{height:40px}
+header.site.open .mnav .dd{border-top-color:rgba(255,255,255,.14)}
+header.site.open .mnav .sub{background:transparent}
+header.site.open .mnav .sub a{color:#C9D6EA!important}
+.mprompt{color:#9DB8E6!important}
+.mextra{border-top-color:rgba(255,255,255,.14)!important}
+.mextra a{color:#C9D6EA!important}
+}
 </style>
 </head>
 <body>
@@ -698,7 +718,7 @@ header.site.open{border-radius:14px}
 <template id="hdr">
 <div class="topbar"><div class="wrap"><span>200 N Church St, West Chester, PA 19380 · Since 1992 · <a href="tel:6107380800">610‑738‑0800</a></span><span><a href="#" data-go="about">About Us</a> &nbsp;·&nbsp; <a href="#" data-go="blog">Blog</a> &nbsp;·&nbsp; <a href="#" data-go="contact">Contact Us</a></span></div></div>
 <header class="site"><div class="wrap">
-<div class="slot logo" data-go="home">eNet logo (your file, as is)</div>
+<a href="#" class="logo-img" data-go="home" aria-label="eNet Web Services home"><img src="assets/enet-logo-light.webp" alt="eNet Web Services" width="2560" height="1090"></a>
 <nav class="mnav">
 <p class="mprompt">What do you need help with?</p>
 <div class="dd"><a href="#" class="has">Website Services</a><div class="sub"><a href="#" data-go="svc:web">Website Design</a><a href="#" data-go="svc:logo">Logo Design</a><a href="#" data-go="svc:hosting">Website Hosting</a></div></div>
