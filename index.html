@@ -801,7 +801,17 @@ animation:rays 14s ease-in-out infinite alternate;transform-origin:0 0}
 background:radial-gradient(circle at 115% 50%,rgba(6,20,70,.22) 0 34%,transparent 34.2%),radial-gradient(circle at 125% 50%,rgba(6,20,70,.18) 0 48%,transparent 48.2%)!important}
 .aehero::after,.thin::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;animation:none!important;opacity:1!important;
 background:radial-gradient(circle at 105% 50%,transparent 0 59.8%,rgba(255,255,255,.07) 60% 60.15%,transparent 60.3%),radial-gradient(circle at 30% 60%,transparent 0 44.8%,rgba(255,255,255,.06) 45% 45.15%,transparent 45.3%),linear-gradient(90deg,transparent 0 22%,rgba(255,255,255,.05) 22% 22.08%,transparent 22.1% 78%,rgba(255,255,255,.05) 78% 78.08%,transparent 78.1%)!important}
-</style>
+
+.aehero::after,.thin::after{background:none!important;content:none!important}
+.aehero::before,.thin::before{background:radial-gradient(circle at 112% 50%,rgba(6,20,70,.18) 0 42%,transparent 42.2%)!important}
+
+
+@media(max-width:1024px){.open .mprompt{display:none!important}
+.open .mnav .sub{background:#fff!important;border:0!important;border-radius:14px!important;padding:6px 16px!important;margin:0 0 14px!important}
+.open .mnav .sub a{color:#0B1630!important;font-weight:500!important;padding:10px 0!important;border-bottom:1px solid #EEF1F6}
+.open .mnav .sub a:last-child{border-bottom:0}}
+.aehero .btn,.thin .btn{background:#E0820F!important}.aehero .btn:hover,.thin .btn:hover{background:#C46F06!important}
+@media(max-width:1024px){header.site.open .mnav .dd .sub a{color:#0B1630!important}}</style>
 </head>
 <body>
 
