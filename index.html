@@ -845,7 +845,10 @@ html body section .whof{font-size:clamp(36px,4.6vw,54px)!important;line-height:1
 @media(max-width:560px){.aeh-vis.eco{min-height:400px}.ecard{width:104px;padding:10px}.ecard em{font-size:10px;padding:2px 6px}.ecard.web{width:150px}.ecard.web .ebody{padding:14px 8px 6px}.n1,.n4{left:36%}}
 @media (prefers-reduced-motion:reduce){.ecard,.eco-lines path{animation:none}}
 .eco-plane .eco-lines{transform:none!important}
-@media(max-width:560px){.aeh-vis.eco{min-height:470px!important}.ecard.web{width:140px!important}.ecard.web .ebody b{font-size:15px}.n2,.n6{top:16%!important}.n3,.n5{top:64%!important}}.eco .p3,.eco .p4{display:none}</style>
+@media(max-width:560px){.aeh-vis.eco{min-height:470px!important}.ecard.web{width:140px!important}.ecard.web .ebody b{font-size:15px}.n2,.n6{top:16%!important}.n3,.n5{top:64%!important}}.eco .p3,.eco .p4{display:none}.js-anim .whof,.js-anim .whof.in{clip-path:none!important;animation:none!important}
+.whof::after{content:""!important;position:static!important;display:inline-block!important;width:3px!important;height:.9em!important;margin-left:4px;vertical-align:-.08em;background:currentColor!important;opacity:1!important;transform:none!important;border-radius:2px;animation:caret 1s steps(1) infinite!important;transition:none!important}
+@keyframes caret{50%{opacity:0}}
+.js-anim .whof:not(.typed) .tw{visibility:hidden}</style>
 </head>
 <body>
 
@@ -1238,5 +1241,7 @@ function setup(){document.querySelectorAll('.whof').forEach(function(q){var s=q.
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});document.querySelectorAll('.whof').forEach(function(q){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){q.classList.add('in');o.disconnect()}},{threshold:.3});o.observe(q.parentElement)});
 setTimeout(function(){document.querySelectorAll('.whof,.rv').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')});document.querySelectorAll('.whof').forEach(function(q){var r=q.parentElement.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)q.classList.add('in')})},50)}
-document.readyState=='loading'?document.addEventListener('DOMContentLoaded',setup):setup()})();</script></body>
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',setup):setup()})();</script><script>(function(){if(!document.documentElement.classList.contains('js-anim'))return;document.querySelectorAll('.whof').forEach(function(q){var t=q.textContent;q.dataset.t=t;q.innerHTML='<span class="tw"></span>';q.querySelector('.tw').textContent=t;});
+function type(q){if(q.dataset.done)return;q.dataset.done=1;var t=q.dataset.t,s=q.querySelector('.tw'),i=0;s.textContent='';q.classList.add('typed');(function step(){s.textContent=t.slice(0,++i);if(i<t.length)setTimeout(step,45+Math.random()*50)})()}
+var mo=new MutationObserver(function(ms){ms.forEach(function(m){if(m.target.classList.contains('in'))type(m.target)})});document.querySelectorAll('.whof').forEach(function(q){if(q.classList.contains('in'))type(q);mo.observe(q,{attributes:true,attributeFilter:['class']})})})();</script></body>
 </html>
