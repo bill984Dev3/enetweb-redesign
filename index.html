@@ -652,6 +652,19 @@ footer.site .legal{border-top-color:#DDE2E9;color:var(--muted)}
 .rcta{overflow:hidden}
 .aework>.wrap,.owner>.wrap,.rcta>*{position:relative}
 @media (max-width:820px),(hover:none){.aework::before,.owner::before,.rcta::before,.wm-sec::before{background-attachment:scroll;background-size:70%;background-position:center}}
+
+/* full width layout */
+.wrap{max-width:1880px!important}
+:root{--side:clamp(32px,4vw,72px)}
+@media (max-width:1100px){:root{--side:32px}}
+@media (max-width:820px){:root{--side:20px}}
+.aehero,.aework,.owner{margin:0!important}
+.aework,.owner{border-radius:0!important}
+.aehero{border-radius:0!important}
+.owner .wrap{max-width:1200px!important}
+.head{max-width:900px}
+.h2{max-width:22ch}
+.thin .wrap>div{max-width:960px}
 </style>
 </head>
 <body>
