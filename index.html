@@ -757,7 +757,19 @@ header.site .wrap{padding-left:24px!important;padding-right:24px!important}
 .ownr-pills span{font-size:13px;font-weight:600;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:7px 14px}
 @media (max-width:1000px){.ownr{grid-template-columns:1fr}.ownr-photo{min-height:320px}}
 @media (max-width:820px){.ownr-body{padding:28px 22px}.ownr-quote{font-size:28px}.ownr-text{font-size:15.5px}.ownr-photo{min-height:260px}.ownr-foot .btn{width:100%}}
-h1,h2,.h2,.thin h1,.post h1,.post .body h2,.band h2,.disp{text-transform:uppercase!important;letter-spacing:.01em!important}.h2{line-height:1.05!important}</style>
+h1,h2,.h2,.thin h1,.post h1,.post .body h2,.band h2,.disp{text-transform:uppercase!important;letter-spacing:.01em!important}.h2{line-height:1.05!important}/* every section the same width as the floating header */
+.aehero,.aework,.band,.thin,.brands,.sec.soft,.sec.grad,footer.site{width:90vw!important;margin-left:auto!important;margin-right:auto!important;border-radius:var(--r)!important;overflow:hidden}
+.aehero{margin-top:0!important}
+.aework,.band,.sec.soft,.sec.grad,.brands{margin-top:12px!important;margin-bottom:12px!important}
+footer.site{margin-bottom:12px!important}
+.aehero .wrap,.aework .wrap,.band .wrap,.thin .wrap,.brands .wrap,.sec.soft .wrap,.sec.grad .wrap,footer.site .wrap{max-width:none!important;padding-left:24px!important;padding-right:24px!important}
+.broll-wrap{width:calc(100% + 48px);margin-left:-24px;margin-right:-24px}
+@media (max-width:820px){
+.aehero,.aework,.band,.thin,.brands,.sec.soft,.sec.grad,footer.site{width:calc(100% - 16px)!important}
+.aehero .wrap,.aework .wrap,.band .wrap,.thin .wrap,.brands .wrap,.sec.soft .wrap,.sec.grad .wrap,footer.site .wrap{padding-left:12px!important;padding-right:12px!important}
+.broll-wrap{width:calc(100% + 24px);margin-left:-12px;margin-right:-12px}
+}
+</style>
 </head>
 <body>
 
